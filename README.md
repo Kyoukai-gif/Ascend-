@@ -9,6 +9,8 @@ Plateforme d'apprentissage gamifiée, intelligente et adaptative.
 Ouvre [`preview.html`](preview.html) dans un navigateur : maquette interactive de l'application
 (accueil, parcours, exercices, récompenses) avec des données de démonstration clairement identifiées.
 
+Version en ligne : https://htmlpreview.github.io/?https://raw.githubusercontent.com/Kyoukai-gif/Ascend-/vibe/ascend-phase1-c17d0f/preview.html
+
 ## Phases
 
 - [x] Phase 0 — Dépôt initialisé
