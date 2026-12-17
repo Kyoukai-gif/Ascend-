@@ -4,6 +4,11 @@ Plateforme d'apprentissage gamifiée, intelligente et adaptative.
 
 > 🚧 Projet en construction — développement par phases validées une par une.
 
+## 👁️ Aperçu
+
+Ouvre [`preview.html`](preview.html) dans un navigateur : maquette interactive de l'application
+(accueil, parcours, exercices, récompenses) avec des données de démonstration clairement identifiées.
+
 ## Phases
 
 - [x] Phase 0 — Dépôt initialisé

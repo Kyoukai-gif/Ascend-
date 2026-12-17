@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCEND — Aperçu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1020;--bg2:#111A2E;--card:#18243B;--line:#283450;
+    --ink:#F8FAFC;--mut:#94A3B8;
+    --vio:#8B5CF6;--blue:#3B82F6;--cyan:#22D3EE;--mint:#34D399;--gold:#F59E0B;
+    --grad:linear-gradient(120deg,#a78bfa,#60a5fa 50%,#22d3ee);
+    --r:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:#e8e6f2;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:18px;color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  .banner{max-width:430px;width:100%;background:#12141f;color:#aab1c7;border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:11px 16px;font-size:12.5px;margin-bottom:14px;text-align:center;line-height:1.5}
+  .banner b{color:#c4b5fd}
+
+  .phone{width:100%;max-width:402px;height:812px;max-height:90vh;background:var(--bg);border-radius:44px;
+    border:9px solid #10121e;box-shadow:0 40px 90px rgba(10,8,40,.5),0 0 0 1px rgba(255,255,255,.06);
+    overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate}
+  .aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none}
+  .aur.a{width:340px;height:340px;background:radial-gradient(circle,#8B5CF6,transparent 65%);top:-120px;left:-90px;animation:drift1 15s ease-in-out infinite alternate}
+  .aur.b{width:300px;height:300px;background:radial-gradient(circle,#22D3EE,transparent 65%);top:24%;right:-110px;animation:drift2 18s ease-in-out infinite alternate}
+  .aur.c{width:280px;height:280px;background:radial-gradient(circle,#3B82F6,transparent 65%);bottom:-100px;left:-60px;animation:drift1 21s ease-in-out infinite alternate-reverse}
+  .aur.d{width:260px;height:260px;background:radial-gradient(circle,#F59E0B,transparent 65%);top:48%;left:-110px;opacity:.28;animation:drift2 24s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(55px,45px) scale(1.12)}}
+  @keyframes drift2{to{transform:translate(-45px,-55px) scale(1.08)}}
+  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.16;z-index:0;animation:twk 3.4s ease-in-out infinite}
+  @keyframes twk{0%,100%{opacity:.07;transform:scale(.8)}50%{opacity:.32;transform:scale(1.2)}}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;position:relative;z-index:6}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:-.02em}
+  .logo-badge{width:34px;height:34px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 22px rgba(139,92,246,.55)}
+  .logo-badge svg{width:18px;height:18px}
+  .chips{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800}
+  .chip{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .chip.xp{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.09);color:var(--gold)}
+  .chip.st{border-color:rgba(251,146,60,.35);background:rgba(245,158,11,.06);color:#fb923c}
+  .avatar{width:33px;height:33px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:#c4b5fd}
+
+  .screen{flex:1;overflow-y:auto;padding:6px 18px 118px;display:none;position:relative;z-index:2;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.on{display:block;animation:slidein .38s cubic-bezier(.22,1,.36,1)}
+  @keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1.title{font-size:25px;font-weight:900;letter-spacing:-.035em;margin:8px 0 16px}
+  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  .card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:var(--r);padding:16px;
+    margin-bottom:12px;transition:transform .16s,border-color .16s}
+  .card.glow{border-color:rgba(139,92,246,.4);box-shadow:0 0 30px rgba(139,92,246,.14) inset,0 8px 30px rgba(124,58,237,.1)}
+  .stagger>*{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
+  .stagger>*:nth-child(1){animation-delay:.03s}.stagger>*:nth-child(2){animation-delay:.07s}
+  .stagger>*:nth-child(3){animation-delay:.11s}.stagger>*:nth-child(4){animation-delay:.15s}
+  .stagger>*:nth-child(5){animation-delay:.19s}.stagger>*:nth-child(6){animation-delay:.23s}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .row{display:flex;align-items:center;gap:12px}
+  .row .grow{flex:1;min-width:0}
+  h3.ct{font-size:14.5px;font-weight:800;margin-bottom:2px}
+  .sub{font-size:12px;color:var(--mut);line-height:1.45}
+
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+  .pill.vio{background:rgba(139,92,246,.16);color:#c4b5fd}
+  .pill.mint{background:rgba(52,211,153,.14);color:var(--mint)}
+  .pill.gold{background:rgba(245,158,11,.14);color:var(--gold)}
+  .pill.cyan{background:rgba(34,211,238,.13);color:var(--cyan)}
+  .pill.blue{background:rgba(59,130,246,.15);color:#93c5fd}
+
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .bar.mint>i{background:linear-gradient(90deg,#34d399,#22d3ee)}
+  .bar.gold>i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .stat b{display:block;font-size:19px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+  .stat span{font-size:11px;color:var(--mut);font-weight:600}
+
+  /* parcours */
+  .path{display:flex;flex-direction:column;align-items:center;padding:4px 0}
+  .node{width:100%;max-width:330px;display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:20px}
+  .node:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;
+    background:linear-gradient(180deg,rgba(139,92,246,.5),rgba(139,92,246,.08))}
+  .dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-size:16px;font-weight:900;border:2px solid var(--line);background:var(--bg2);color:var(--mut)}
+  .node.done .dot{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:var(--mint)}
+  .node.now .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 20px rgba(139,92,246,.6);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 34px rgba(139,92,246,.85)}}
+  .node.lock .dot{opacity:.55}
+  .node .box{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .node.now .box{border-color:rgba(139,92,246,.45)}
+  .node.lock .box{opacity:.6}
+
+  /* exercice */
+  .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--ink);
+    margin-bottom:9px;cursor:pointer;transition:border-color .15s,transform .12s}
+  .opt:active{transform:scale(.98)}
+  .opt .key{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+  .opt.good{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.12)}
+  .opt.good .key{background:rgba(52,211,153,.25);border-color:transparent}
+  .opt.bad{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.12)}
+  .explain{border-left:3px solid var(--mint);background:rgba(52,211,153,.07);border-radius:0 12px 12px 0;
+    padding:11px 13px;font-size:12.5px;line-height:1.55;color:#d7dcEA;margin-top:4px;display:none}
+  .explain.on{display:block;animation:pop .35s ease both}
+
+  /* récompenses */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gift{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:15px 12px;
+    text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+  .gift:active{transform:scale(.96)}
+  .gift.open{border-color:rgba(245,158,11,.55);box-shadow:0 0 24px rgba(245,158,11,.15)}
+  .gift .em{font-size:30px;display:block;margin-bottom:7px}
+  .gift b{font-size:12.5px;display:block}
+  .gift span{font-size:10.5px;color:var(--mut)}
+
+  /* nav basse */
+  .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
+    padding:9px 8px 20px;background:rgba(11,16,32,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .bnav button{background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;
+    gap:3px;font-size:9.5px;font-weight:700;font-family:inherit;cursor:pointer;padding:4px 8px;border-radius:12px;transition:color .15s}
+  .bnav button svg{width:20px;height:20px}
+  .bnav button.on{color:#c4b5fd}
+  .bnav button.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--grad);margin-top:1px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:11px 18px;color:#fff;
+    background:linear-gradient(120deg,#8B5CF6,#6366f1);box-shadow:0 6px 20px rgba(139,92,246,.35);transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+
+  .heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+  .hm{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07)}
+  .hm.l1{background:rgba(139,92,246,.3)}.hm.l2{background:rgba(139,92,246,.55)}.hm.l3{background:#8B5CF6}
+  .foot{font-size:10.5px;color:var(--mut);text-align:center;padding:12px 18px 6px;position:relative;z-index:2}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <b>ASCEND — Aperçu statique</b> · Maquette de démonstration avec données fictives.
+  Les valeurs (XP, série, notes) sont des exemples : la vraie application calculera tout à partir de tes données réelles.
+</div>
+
+<div class="phone">
+  <div class="aur a"></div><div class="aur b"></div><div class="aur c"></div><div class="aur d"></div>
+  <div class="star" style="top:12%;left:22%"></div><div class="star" style="top:32%;left:70%"></div>
+  <div class="star" style="top:58%;left:40%"></div><div class="star" style="top:76%;left:82%"></div>
+  <div class="star" style="top:18%;left:88%"></div><div class="star" style="top:68%;left:12%"></div>
+
+  <div class="topbar">
+    <div class="logo">
+      <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
+      <span class="gradtx">ASCEND</span>
+    </div>
+    <div class="chips">
+      <span class="chip xp">⚡ 1 240</span>
+      <span class="chip st">🔥 7 j</span>
+      <span class="avatar">L</span>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN ACCUEIL ============ -->
+  <section class="screen on" id="scr-home">
+    <div class="kicker">Mardi 17 décembre</div>
+    <h1 class="title">Bonjour Léa 👋</h1>
+
+    <div class="card glow stagger">
+      <div class="row">
+        <div class="grow">
+          <div class="pill vio" style="margin-bottom:7px">🎯 Ton prochain objectif</div>
+          <h3 class="ct">Contrôle — Les fonctions affines</h3>
+          <div class="sub">Mathématiques · dans 4 jours</div>
+        </div>
+      </div>
+      <div style="margin-top:13px">
+        <div class="bar"><i style="width:62%"></i></div>
+        <div class="sub" style="margin-top:6px">Progression du chapitre : <b style="color:var(--ink)">62 %</b></div>
+      </div>
+      <button class="btn" style="width:100%;margin-top:13px" onclick="go('scr-path')">Continuer le chapitre →</button>
+    </div>
+
+    <div class="card stagger">
+      <h3 class="ct">🔥 Missions du jour</h3>
+      <div class="row" style="margin-top:11px">
+        <span>📘</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Terminer une leçon</div>
+        <div class="bar mint" style="margin-top:5px"><i style="width:100%"></i></div></div><span style="color:var(--mint);font-weight:800">✓</span>
+      </div>
+      <div class="row" style="margin-top:11px">
+        <span>✏️</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Réussir 3 exercices</div>
+        <div class="bar mint" style="margin-top:5px"><i style="width:66%"></i></div></div><span class="sub">2/3</span>
+      </div>
+      <div class="row" style="margin-top:11px">
+        <span>⚡</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Atteindre 50 XP</div>
+        <div class="bar gold" style="margin-top:5px"><i style="width:44%"></i></div></div><span class="sub">22/50</span>
+      </div>
+    </div>
+
+    <div class="card stagger">
+      <h3 class="ct">📊 Tes statistiques</h3>
+      <div class="stats" style="margin-top:11px">
+        <div class="stat"><span>XP total</span><b>1 240</b></div>
+        <div class="stat"><span>Série actuelle</span><b>7 jours</b></div>
+        <div class="stat"><span>Leçons terminées</span><b>14</b></div>
+        <div class="stat"><span>Taux de réussite</span><b>83 %</b></div>
+      </div>
+    </div>
+
+    <div class="card stagger">
+      <div class="row">
+        <span style="font-size:26px">🎁</span>
+        <div class="grow">
+          <h3 class="ct">Prochaine récompense</h3>
+          <div class="sub">Coffre du chapitre — termine « Les fonctions affines »</div>
+        </div>
+        <span class="pill gold">62 %</span>
+      </div>
+    </div>
+
+    <div class="foot">Aperçu — données de démonstration</div>
+  </section>
+
+  <!-- ============ ÉCRAN PARCOURS ============ -->
+  <section class="screen" id="scr-path">
+    <div class="kicker">Mathématiques · Chapitre 3</div>
+    <h1 class="title">Les fonctions affines</h1>
+
+    <div class="path stagger">
+      <div class="node done">
+        <div class="dot">✓</div>
+        <div class="box"><h3 class="ct">Comprendre — la notion</h3><div class="sub">Découverte · 10 min</div></div>
+      </div>
+      <div class="node done">
+        <div class="dot">✓</div>
+        <div class="box"><h3 class="ct">Retenir — flashcards</h3><div class="sub">Mémorisation · 8 min</div></div>
+      </div>
+      <div class="node now">
+        <div class="dot">4</div>
+        <div class="box">
+          <h3 class="ct">S'entraîner — exercices</h3>
+          <div class="sub">8 exercices · +5 XP chacun</div>
+          <div class="bar" style="margin-top:8px"><i style="width:62%"></i></div>
+        </div>
+      </div>
+      <div class="node lock">
+        <div class="dot">🔒</div>
+        <div class="box"><h3 class="ct">Approfondir</h3><div class="sub">Cas particuliers · 15 min</div></div>
+      </div>
+      <div class="node lock">
+        <div class="dot">🏆</div>
+        <div class="box"><h3 class="ct">Défi final</h3><div class="sub">Chronométré · +15 XP</div></div>
+      </div>
+    </div>
+    <div class="foot">Aperçu — données de démonstration</div>
+  </section>
+
+  <!-- ============ ÉCRAN EXERCICE ============ -->
+  <section class="screen" id="scr-quiz">
+    <div class="kicker">S'entraîner · Exercice 3/8</div>
+    <h1 class="title">Question</h1>
+
+    <div class="card glow">
+      <p style="font-size:15px;font-weight:700;line-height:1.5">Quelle est la représentation graphique d'une fonction affine&nbsp;?</p>
+    </div>
+
+    <div id="opts">
+      <button class="opt" onclick="answer(this,false)"><span class="key">A</span>Une courbe en forme de parabole</button>
+      <button class="opt" onclick="answer(this,true)"><span class="key">B</span>Une ligne droite</button>
+      <button class="opt" onclick="answer(this,false)"><span class="key">C</span>Une hyperbole</button>
+      <button class="opt" onclick="answer(this,false)"><span class="key">D</span>Une courbe exponentielle</button>
+    </div>
+
+    <div class="explain" id="explain">
+      ✅ <b>Une ligne droite.</b> Une fonction affine <i>f(x) = ax + b</i> est toujours représentée par une droite :
+      <i>a</i> est le coefficient directeur (la pente) et <i>b</i> l'ordonnée à l'origine.
+      La parabole correspond au carré (<i>x²</i>) — confusion fréquente à éviter&nbsp;!
+      <div style="margin-top:10px"><button class="btn" style="padding:9px 16px;font-size:12px" onclick="nextQ()">Exercice suivant →</button></div>
+    </div>
+    <div class="foot">Aperçu — la correction détaillée est le cœur du système d'exercices</div>
+  </section>
+
+  <!-- ============ ÉCRAN RÉCOMPENSES ============ -->
+  <section class="screen" id="scr-gifts">
+    <div class="kicker">Progression · Niveau 4 — Érudit</div>
+    <h1 class="title">Mes récompenses</h1>
+
+    <div class="card glow">
+      <div class="row">
+        <div class="grow">
+          <h3 class="ct">Barre de niveau</h3>
+          <div class="sub">240 XP avant le niveau 5 — Expert</div>
+        </div>
+        <span class="pill vio">Nv 4</span>
+      </div>
+      <div class="bar" style="margin-top:11px"><i style="width:68%"></i></div>
+    </div>
+
+    <div class="kicker" style="margin:14px 0 9px">Coffres à ouvrir</div>
+    <div class="grid2 stagger">
+      <div class="gift open" onclick="openChest(this)">
+        <span class="em">🎁</span><b>Coffre du chapitre</b><span>Chapitre terminé</span>
+      </div>
+      <div class="gift" style="opacity:.55;cursor:default">
+        <span class="em">🔒</span><b>Coffre mystère</b><span>5 leçons terminées</span>
+      </div>
+    </div>
+
+    <div class="kicker" style="margin:14px 0 9px">Collection</div>
+    <div class="grid2 stagger">
+      <div class="gift" style="cursor:default"><span class="em">🦉</span><b>Compagnon : Hibou</b><span>Rare · équipé</span></div>
+      <div class="gift" style="cursor:default"><span class="em">🏅</span><b>Badge Série 7</b><span>Obtenu</span></div>
+      <div class="gift" style="cursor:default"><span class="em">🖼️</span><b>Cadre Nébuleuse</b><span>Épique</span></div>
+      <div class="gift" style="opacity:.5;cursor:default"><span class="em">❓</span><b>Avatar légendaire</b><span>500 XP restants</span></div>
+    </div>
+    <div class="foot">Aperçu — toutes les récompenses s'obtiennent par la progression, jamais avec de l'argent</div>
+  </section>
+
+  <!-- ============ NAV BASSE ============ -->
+  <nav class="bnav">
+    <button class="on" data-scr="scr-home" onclick="go('scr-home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Accueil
+    </button>
+    <button data-scr="scr-path" onclick="go('scr-path',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
+      Parcours
+    </button>
+    <button data-scr="scr-quiz" onclick="go('scr-quiz',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+      Exercices
+    </button>
+    <button data-scr="scr-gifts" onclick="go('scr-gifts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>
+      Récompenses
+    </button>
+  </nav>
+</div>
+
+<script>
+  function go(id, btn){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('on', b === btn));
+  }
+  function answer(el, ok){
+    const opts = document.querySelectorAll('#opts .opt');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    el.classList.add(ok ? 'good' : 'bad');
+    if(!ok){ opts.forEach(o => { if(o.textContent.includes('ligne droite')) o.classList.add('good'); }); }
+    document.getElementById('explain').classList.add('on');
+  }
+  function nextQ(){
+    document.getElementById('explain').classList.remove('on');
+    document.querySelectorAll('#opts .opt').forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });
+  }
+  function openChest(el){
+    const em = el.querySelector('.em');
+    em.textContent = '✨';
+    el.innerHTML = el.innerHTML.replace('Coffre du chapitre','Avatar Nébuleuse !').replace('Chapitre terminé','Obtenu — ajoute-le à ta collection');
+    el.style.animation = 'pop .5s cubic-bezier(.34,1.4,.64,1)';
+  }
+</script>
+</body>
+</html>
