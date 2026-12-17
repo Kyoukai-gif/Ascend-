@@ -5,271 +5,339 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASCEND — Aperçu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0B1020;--bg2:#111A2E;--card:#18243B;--line:#283450;
-    --ink:#F8FAFC;--mut:#94A3B8;
-    --vio:#8B5CF6;--blue:#3B82F6;--cyan:#22D3EE;--mint:#34D399;--gold:#F59E0B;
-    --grad:linear-gradient(120deg,#a78bfa,#60a5fa 50%,#22d3ee);
-    --r:16px;
+    --bg:#0B1020;--bg2:#111A2E;--card:#18243B;--line:#243050;--line2:#2e3c60;
+    --ink:#F8FAFC;--mut:#94A3B8;--dim:#64748b;
+    --vio:#8B5CF6;--vio-soft:#c4b5fd;--blue:#3B82F6;--cyan:#22D3EE;--mint:#34D399;--gold:#F59E0B;
+    --grad:linear-gradient(135deg,#8B5CF6,#6366f1);
+    --r:14px;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:#e8e6f2;min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;padding:18px;color:var(--ink)}
+  body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:#e6e5ee;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:20px;color:var(--ink);
+    -webkit-font-smoothing:antialiased}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
-  .banner{max-width:430px;width:100%;background:#12141f;color:#aab1c7;border:1px solid rgba(255,255,255,.08);
-    border-radius:14px;padding:11px 16px;font-size:12.5px;margin-bottom:14px;text-align:center;line-height:1.5}
-  .banner b{color:#c4b5fd}
+  .banner{max-width:402px;width:100%;background:#15171f;color:#9aa1b5;border:1px solid rgba(255,255,255,.07);
+    border-radius:12px;padding:10px 16px;font-size:12px;margin-bottom:16px;text-align:center;line-height:1.5}
+  .banner b{color:var(--vio-soft);font-weight:600}
 
-  .phone{width:100%;max-width:402px;height:812px;max-height:90vh;background:var(--bg);border-radius:44px;
-    border:9px solid #10121e;box-shadow:0 40px 90px rgba(10,8,40,.5),0 0 0 1px rgba(255,255,255,.06);
+  .phone{width:100%;max-width:402px;height:828px;max-height:88vh;background:var(--bg);border-radius:40px;
+    border:1px solid #3a3f55;outline:8px solid #0d0f1a;
+    box-shadow:0 32px 80px rgba(8,6,32,.45),0 2px 0 rgba(255,255,255,.04) inset;
     overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate}
-  .aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none}
-  .aur.a{width:340px;height:340px;background:radial-gradient(circle,#8B5CF6,transparent 65%);top:-120px;left:-90px;animation:drift1 15s ease-in-out infinite alternate}
-  .aur.b{width:300px;height:300px;background:radial-gradient(circle,#22D3EE,transparent 65%);top:24%;right:-110px;animation:drift2 18s ease-in-out infinite alternate}
-  .aur.c{width:280px;height:280px;background:radial-gradient(circle,#3B82F6,transparent 65%);bottom:-100px;left:-60px;animation:drift1 21s ease-in-out infinite alternate-reverse}
-  .aur.d{width:260px;height:260px;background:radial-gradient(circle,#F59E0B,transparent 65%);top:48%;left:-110px;opacity:.28;animation:drift2 24s ease-in-out infinite alternate}
-  @keyframes drift1{to{transform:translate(55px,45px) scale(1.12)}}
-  @keyframes drift2{to{transform:translate(-45px,-55px) scale(1.08)}}
-  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.16;z-index:0;animation:twk 3.4s ease-in-out infinite}
-  @keyframes twk{0%,100%{opacity:.07;transform:scale(.8)}50%{opacity:.32;transform:scale(1.2)}}
 
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;position:relative;z-index:6}
-  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:-.02em}
-  .logo-badge{width:34px;height:34px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 22px rgba(139,92,246,.55)}
-  .logo-badge svg{width:18px;height:18px}
-  .chips{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800}
-  .chip{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-  .chip.xp{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.09);color:var(--gold)}
-  .chip.st{border-color:rgba(251,146,60,.35);background:rgba(245,158,11,.06);color:#fb923c}
-  .avatar{width:33px;height:33px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:#c4b5fd}
+  /* halo discret, unique, très atténué */
+  .halo{position:absolute;width:420px;height:300px;border-radius:50%;filter:blur(90px);opacity:.16;
+    background:radial-gradient(circle,#8B5CF6,transparent 70%);top:-140px;left:50%;transform:translateX(-50%);
+    z-index:0;pointer-events:none}
 
-  .screen{flex:1;overflow-y:auto;padding:6px 18px 118px;display:none;position:relative;z-index:2;scrollbar-width:none}
+  /* ---------- topbar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;position:relative;z-index:6;
+    border-bottom:1px solid rgba(255,255,255,.05)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-badge{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(139,92,246,.35)}
+  .logo-badge svg{width:16px;height:16px}
+  .logo b{font-size:15px;font-weight:800;letter-spacing:.04em}
+  .logo span{display:block;font-size:9.5px;font-weight:500;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+  .topinfo{display:flex;align-items:center;gap:10px}
+  .tchip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);
+    font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .tchip svg{width:13px;height:13px}
+  .tchip.xp svg{color:var(--gold)} .tchip.st svg{color:#fb923c}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--vio-soft)}
+
+  /* ---------- écrans ---------- */
+  .screen{flex:1;overflow-y:auto;padding:16px 20px 112px;display:none;position:relative;z-index:2;scrollbar-width:none}
   .screen::-webkit-scrollbar{display:none}
-  .screen.on{display:block;animation:slidein .38s cubic-bezier(.22,1,.36,1)}
-  @keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  h1.title{font-size:25px;font-weight:900;letter-spacing:-.035em;margin:8px 0 16px}
-  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-  .card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:var(--r);padding:16px;
-    margin-bottom:12px;transition:transform .16s,border-color .16s}
-  .card.glow{border-color:rgba(139,92,246,.4);box-shadow:0 0 30px rgba(139,92,246,.14) inset,0 8px 30px rgba(124,58,237,.1)}
-  .stagger>*{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
-  .stagger>*:nth-child(1){animation-delay:.03s}.stagger>*:nth-child(2){animation-delay:.07s}
-  .stagger>*:nth-child(3){animation-delay:.11s}.stagger>*:nth-child(4){animation-delay:.15s}
-  .stagger>*:nth-child(5){animation-delay:.19s}.stagger>*:nth-child(6){animation-delay:.23s}
-  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .screen.on{display:block;animation:slidein .32s cubic-bezier(.22,1,.36,1)}
+  @keyframes slidein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .kicker{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  h1.title{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:10px}
+  .card.flat{background:rgba(255,255,255,.025)}
   .row{display:flex;align-items:center;gap:12px}
   .row .grow{flex:1;min-width:0}
-  h3.ct{font-size:14.5px;font-weight:800;margin-bottom:2px}
-  .sub{font-size:12px;color:var(--mut);line-height:1.45}
+  h3.ct{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--mut);line-height:1.5;font-weight:500}
+  .num{font-variant-numeric:tabular-nums}
 
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px}
-  .pill.vio{background:rgba(139,92,246,.16);color:#c4b5fd}
-  .pill.mint{background:rgba(52,211,153,.14);color:var(--mint)}
-  .pill.gold{background:rgba(245,158,11,.14);color:var(--gold)}
-  .pill.cyan{background:rgba(34,211,238,.13);color:var(--cyan)}
-  .pill.blue{background:rgba(59,130,246,.15);color:#93c5fd}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px}
+  .pill.vio{background:rgba(139,92,246,.14);color:var(--vio-soft)}
+  .pill.mint{background:rgba(52,211,153,.12);color:var(--mint)}
+  .pill.gold{background:rgba(245,158,11,.12);color:#fbbf24}
+  .pill.blue{background:rgba(59,130,246,.13);color:#93c5fd}
+  .pill.mut{background:rgba(148,163,184,.1);color:var(--mut)}
 
-  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
   .bar>i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s cubic-bezier(.22,1,.36,1)}
   .bar.mint>i{background:linear-gradient(90deg,#34d399,#22d3ee)}
-  .bar.gold>i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .bar.gold>i{background:linear-gradient(90deg,#d97706,#fbbf24)}
 
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .stat b{display:block;font-size:19px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
-  .stat span{font-size:11px;color:var(--mut);font-weight:600}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .stat .lbl{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .stat .lbl svg{width:12px;height:12px;color:var(--mut)}
+  .stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat small{font-size:10.5px;color:var(--mint);font-weight:600}
 
-  /* parcours */
-  .path{display:flex;flex-direction:column;align-items:center;padding:4px 0}
-  .node{width:100%;max-width:330px;display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:20px}
-  .node:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;
-    background:linear-gradient(180deg,rgba(139,92,246,.5),rgba(139,92,246,.08))}
-  .dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-    font-size:16px;font-weight:900;border:2px solid var(--line);background:var(--bg2);color:var(--mut)}
-  .node.done .dot{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:var(--mint)}
-  .node.now .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 20px rgba(139,92,246,.6);animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 34px rgba(139,92,246,.85)}}
-  .node.lock .dot{opacity:.55}
-  .node .box{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
-  .node.now .box{border-color:rgba(139,92,246,.45)}
-  .node.lock .box{opacity:.6}
+  .section-h{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px}
+  .section-h h2{font-size:12px;font-weight:700;letter-spacing:.02em}
+  .section-h a{font-size:11px;font-weight:600;color:var(--vio-soft);text-decoration:none}
 
-  /* exercice */
-  .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:rgba(255,255,255,.05);
-    border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--ink);
-    margin-bottom:9px;cursor:pointer;transition:border-color .15s,transform .12s}
-  .opt:active{transform:scale(.98)}
-  .opt .key{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
-  .opt.good{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.12)}
-  .opt.good .key{background:rgba(52,211,153,.25);border-color:transparent}
-  .opt.bad{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.12)}
-  .explain{border-left:3px solid var(--mint);background:rgba(52,211,153,.07);border-radius:0 12px 12px 0;
-    padding:11px 13px;font-size:12.5px;line-height:1.55;color:#d7dcEA;margin-top:4px;display:none}
-  .explain.on{display:block;animation:pop .35s ease both}
-
-  /* récompenses */
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .gift{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:15px 12px;
-    text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
-  .gift:active{transform:scale(.96)}
-  .gift.open{border-color:rgba(245,158,11,.55);box-shadow:0 0 24px rgba(245,158,11,.15)}
-  .gift .em{font-size:30px;display:block;margin-bottom:7px}
-  .gift b{font-size:12.5px;display:block}
-  .gift span{font-size:10.5px;color:var(--mut)}
-
-  /* nav basse */
-  .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
-    padding:9px 8px 20px;background:rgba(11,16,32,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-  .bnav button{background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;
-    gap:3px;font-size:9.5px;font-weight:700;font-family:inherit;cursor:pointer;padding:4px 8px;border-radius:12px;transition:color .15s}
-  .bnav button svg{width:20px;height:20px}
-  .bnav button.on{color:#c4b5fd}
-  .bnav button.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--grad);margin-top:1px}
-
+  /* boutons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
-    font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:11px 18px;color:#fff;
-    background:linear-gradient(120deg,#8B5CF6,#6366f1);box-shadow:0 6px 20px rgba(139,92,246,.35);transition:transform .15s}
-  .btn:active{transform:scale(.97)}
-  .btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+    font-family:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:10px 16px;color:#fff;
+    background:var(--grad);transition:transform .15s,opacity .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.block{width:100%}
+  .btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink)}
+  .btn svg{width:14px;height:14px}
 
-  .heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-  .hm{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07)}
+  /* icône de carte */
+  .ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2)}
+  .ico svg{width:17px;height:17px;color:var(--vio-soft)}
+  .ico.mint{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.2)} .ico.mint svg{color:var(--mint)}
+  .ico.blue{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.2)} .ico.blue svg{color:#93c5fd}
+  .ico.gold{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.2)} .ico.gold svg{color:#fbbf24}
+
+  /* ---------- parcours ---------- */
+  .timeline{padding:2px 0}
+  .node{display:flex;gap:13px;position:relative;padding-bottom:18px}
+  .node:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:-2px;width:2px;background:var(--line)}
+  .node.done:not(:last-child)::before{background:rgba(52,211,153,.3)}
+  .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    border:1.5px solid var(--line2);background:var(--bg2);color:var(--dim);font-size:12px;font-weight:700}
+  .dot svg{width:14px;height:14px}
+  .node.done .dot{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.4);color:var(--mint)}
+  .node.now .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+  .node .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .node.now .box{border-color:rgba(139,92,246,.4)}
+  .node.lock .box{opacity:.5}
+  .node .meta{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+
+  /* ---------- exercice ---------- */
+  .qtext{font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13px;font-weight:600;color:var(--ink);
+    margin-bottom:8px;cursor:pointer;font-family:inherit;transition:border-color .15s,transform .12s,background .15s}
+  .opt:active{transform:scale(.985)}
+  .opt .key{width:24px;height:24px;border-radius:7px;border:1px solid var(--line2);color:var(--mut);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .15s}
+  .opt.good{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+  .opt.good .key{background:var(--mint);border-color:transparent;color:#04241a}
+  .opt.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.07)}
+  .opt.bad .key{background:#fb7185;border-color:transparent;color:#3d0713}
+  .explain{border:1px solid rgba(52,211,153,.25);background:rgba(52,211,153,.06);border-radius:12px;
+    padding:13px 14px;font-size:12px;line-height:1.6;color:#dbe2ee;display:none;margin-top:2px}
+  .explain.on{display:block;animation:slidein .3s ease both}
+  .explain b{color:var(--mint)}
+  .explain .why{color:var(--mut);margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+
+  /* ---------- récompenses ---------- */
+  .lvlcard{background:var(--card);border:1px solid rgba(139,92,246,.35);border-radius:var(--r);padding:16px;
+    box-shadow:0 0 40px rgba(139,92,246,.08)}
+  .lvlcard .top{display:flex;align-items:baseline;justify-content:space-between}
+  .lvlcard .lvl{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;
+    cursor:pointer;transition:transform .15s,border-color .15s}
+  .gift:active{transform:scale(.97)}
+  .gift .em{width:40px;height:40px;margin:0 auto 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25)}
+  .gift .em svg{width:19px;height:19px;color:#fbbf24}
+  .gift b{font-size:12px;display:block;font-weight:700}
+  .gift span{font-size:10.5px;color:var(--mut);font-weight:500}
+  .gift.owned .em{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22)}
+  .gift.owned .em svg{color:var(--mint)}
+  .gift.locked{opacity:.45;cursor:default}
+  .gift.locked .em{background:rgba(148,163,184,.06);border-color:var(--line)}
+  .gift.locked .em svg{color:var(--dim)}
+
+  /* heatmap */
+  .heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:3.5px}
+  .hm{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.06)}
   .hm.l1{background:rgba(139,92,246,.3)}.hm.l2{background:rgba(139,92,246,.55)}.hm.l3{background:#8B5CF6}
-  .foot{font-size:10.5px;color:var(--mut);text-align:center;padding:12px 18px 6px;position:relative;z-index:2}
+
+  /* ---------- nav basse ---------- */
+  .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
+    padding:8px 10px 22px;background:rgba(13,18,36,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
+  .bnav button{background:none;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;
+    gap:4px;font-size:9px;font-weight:600;letter-spacing:.02em;font-family:inherit;cursor:pointer;padding:5px 10px;border-radius:10px;
+    transition:color .15s}
+  .bnav button svg{width:19px;height:19px}
+  .bnav button.on{color:var(--vio-soft)}
+  .bnav button.on::after{content:"";width:14px;height:2px;border-radius:99px;background:var(--grad);margin-top:2px}
+
+  .foot{font-size:10px;color:var(--dim);text-align:center;padding:14px 20px 4px;position:relative;z-index:2;font-weight:500}
 </style>
 </head>
 <body>
 
 <div class="banner">
-  <b>ASCEND — Aperçu statique</b> · Maquette de démonstration avec données fictives.
-  Les valeurs (XP, série, notes) sont des exemples : la vraie application calculera tout à partir de tes données réelles.
+  <b>ASCEND — Aperçu de démonstration</b> · Données fictives.
+  Dans l'application réelle, toutes les valeurs sont calculées à partir de tes données.
 </div>
 
 <div class="phone">
-  <div class="aur a"></div><div class="aur b"></div><div class="aur c"></div><div class="aur d"></div>
-  <div class="star" style="top:12%;left:22%"></div><div class="star" style="top:32%;left:70%"></div>
-  <div class="star" style="top:58%;left:40%"></div><div class="star" style="top:76%;left:82%"></div>
-  <div class="star" style="top:18%;left:88%"></div><div class="star" style="top:68%;left:12%"></div>
+  <div class="halo"></div>
 
   <div class="topbar">
     <div class="logo">
-      <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
-      <span class="gradtx">ASCEND</span>
+      <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
+      <div><b>ASCEND</b><span>Apprendre autrement</span></div>
     </div>
-    <div class="chips">
-      <span class="chip xp">⚡ 1 240</span>
-      <span class="chip st">🔥 7 j</span>
+    <div class="topinfo">
+      <span class="tchip xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span class="num">1 240</span></span>
+      <span class="tchip st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="num">7</span></span>
       <span class="avatar">L</span>
     </div>
   </div>
 
-  <!-- ============ ÉCRAN ACCUEIL ============ -->
+  <!-- ============ ACCUEIL ============ -->
   <section class="screen on" id="scr-home">
     <div class="kicker">Mardi 17 décembre</div>
-    <h1 class="title">Bonjour Léa 👋</h1>
+    <h1 class="title">Bonjour Léa</h1>
 
-    <div class="card glow stagger">
+    <div class="card">
       <div class="row">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div class="grow">
-          <div class="pill vio" style="margin-bottom:7px">🎯 Ton prochain objectif</div>
+          <div class="pill vio" style="margin-bottom:6px">Objectif · dans 4 jours</div>
           <h3 class="ct">Contrôle — Les fonctions affines</h3>
-          <div class="sub">Mathématiques · dans 4 jours</div>
+          <div class="sub">Mathématiques · Chapitre 3</div>
         </div>
       </div>
       <div style="margin-top:13px">
-        <div class="bar"><i style="width:62%"></i></div>
-        <div class="sub" style="margin-top:6px">Progression du chapitre : <b style="color:var(--ink)">62 %</b></div>
-      </div>
-      <button class="btn" style="width:100%;margin-top:13px" onclick="go('scr-path')">Continuer le chapitre →</button>
-    </div>
-
-    <div class="card stagger">
-      <h3 class="ct">🔥 Missions du jour</h3>
-      <div class="row" style="margin-top:11px">
-        <span>📘</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Terminer une leçon</div>
-        <div class="bar mint" style="margin-top:5px"><i style="width:100%"></i></div></div><span style="color:var(--mint);font-weight:800">✓</span>
-      </div>
-      <div class="row" style="margin-top:11px">
-        <span>✏️</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Réussir 3 exercices</div>
-        <div class="bar mint" style="margin-top:5px"><i style="width:66%"></i></div></div><span class="sub">2/3</span>
-      </div>
-      <div class="row" style="margin-top:11px">
-        <span>⚡</span><div class="grow"><div class="sub" style="color:var(--ink);font-weight:700">Atteindre 50 XP</div>
-        <div class="bar gold" style="margin-top:5px"><i style="width:44%"></i></div></div><span class="sub">22/50</span>
-      </div>
-    </div>
-
-    <div class="card stagger">
-      <h3 class="ct">📊 Tes statistiques</h3>
-      <div class="stats" style="margin-top:11px">
-        <div class="stat"><span>XP total</span><b>1 240</b></div>
-        <div class="stat"><span>Série actuelle</span><b>7 jours</b></div>
-        <div class="stat"><span>Leçons terminées</span><b>14</b></div>
-        <div class="stat"><span>Taux de réussite</span><b>83 %</b></div>
-      </div>
-    </div>
-
-    <div class="card stagger">
-      <div class="row">
-        <span style="font-size:26px">🎁</span>
-        <div class="grow">
-          <h3 class="ct">Prochaine récompense</h3>
-          <div class="sub">Coffre du chapitre — termine « Les fonctions affines »</div>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <span class="sub">Progression du chapitre</span>
+          <span class="sub num" style="color:var(--ink);font-weight:700">62 %</span>
         </div>
-        <span class="pill gold">62 %</span>
+        <div class="bar"><i style="width:62%"></i></div>
+      </div>
+      <button class="btn block" style="margin-top:13px" onclick="go('scr-path',this)">
+        Continuer
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="section-h"><h2>Statistiques</h2><a href="#" onclick="return false">Détails</a></div>
+    <div class="stats">
+      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>XP total</span><b class="num">1 240</b><small>+86 cette semaine</small></div>
+      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Série</span><b class="num">7 jours</b><small>Record : 12</small></div>
+      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Leçons</span><b class="num">14</b><small>3 cette semaine</small></div>
+      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>Réussite</span><b class="num">83 %</b><small>+2 pts</small></div>
+    </div>
+
+    <div class="section-h"><h2>Missions du jour</h2><span class="pill mut">1/3</span></div>
+    <div class="card flat">
+      <div class="row">
+        <span class="ico mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="grow"><h3 class="ct">Terminer une leçon</h3>
+        <div class="bar mint" style="margin-top:6px"><i style="width:100%"></i></div></div>
+        <span class="pill mint">Fait</span>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <span class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+        <div class="grow"><h3 class="ct">Réussir 3 exercices</h3>
+        <div class="bar" style="margin-top:6px"><i style="width:66%"></i></div></div>
+        <span class="sub num">2/3</span>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
+        <div class="grow"><h3 class="ct">Atteindre 50 XP</h3>
+        <div class="bar gold" style="margin-top:6px"><i style="width:44%"></i></div></div>
+        <span class="sub num">22/50</span>
+      </div>
+    </div>
+
+    <div class="section-h"><h2>Activité</h2><span class="pill mut">30 derniers jours</span></div>
+    <div class="card flat">
+      <div class="heatmap">
+        <div class="hm l1"></div><div class="hm"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l3"></div><div class="hm l2"></div><div class="hm"></div>
+        <div class="hm l1"></div><div class="hm l2"></div><div class="hm l3"></div><div class="hm l1"></div><div class="hm l2"></div><div class="hm"></div><div class="hm l1"></div>
+        <div class="hm l3"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l2"></div><div class="hm l3"></div><div class="hm l2"></div><div class="hm l1"></div>
+        <div class="hm l2"></div><div class="hm l3"></div><div class="hm"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l3"></div><div class="hm l2"></div>
+      </div>
+    </div>
+
+    <div class="section-h"><h2>Prochaine récompense</h2></div>
+    <div class="card flat">
+      <div class="row">
+        <span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg></span>
+        <div class="grow">
+          <h3 class="ct">Coffre du chapitre</h3>
+          <div class="sub">Termine « Les fonctions affines »</div>
+          <div class="bar gold" style="margin-top:7px"><i style="width:62%"></i></div>
+        </div>
       </div>
     </div>
 
     <div class="foot">Aperçu — données de démonstration</div>
   </section>
 
-  <!-- ============ ÉCRAN PARCOURS ============ -->
+  <!-- ============ PARCOURS ============ -->
   <section class="screen" id="scr-path">
     <div class="kicker">Mathématiques · Chapitre 3</div>
     <h1 class="title">Les fonctions affines</h1>
 
-    <div class="path stagger">
+    <div class="timeline">
       <div class="node done">
-        <div class="dot">✓</div>
-        <div class="box"><h3 class="ct">Comprendre — la notion</h3><div class="sub">Découverte · 10 min</div></div>
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="box">
+          <h3 class="ct">Comprendre — la notion</h3>
+          <div class="meta"><span class="pill mut">Découverte</span><span class="pill mut">10 min</span><span class="pill mint">Terminé</span></div>
+        </div>
       </div>
       <div class="node done">
-        <div class="dot">✓</div>
-        <div class="box"><h3 class="ct">Retenir — flashcards</h3><div class="sub">Mémorisation · 8 min</div></div>
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="box">
+          <h3 class="ct">Retenir — flashcards</h3>
+          <div class="meta"><span class="pill mut">Mémorisation</span><span class="pill mut">8 min</span><span class="pill mint">Terminé</span></div>
+        </div>
       </div>
       <div class="node now">
-        <div class="dot">4</div>
+        <div class="dot num">4</div>
         <div class="box">
           <h3 class="ct">S'entraîner — exercices</h3>
-          <div class="sub">8 exercices · +5 XP chacun</div>
+          <div class="sub" style="margin-top:2px">8 exercices · en cours</div>
           <div class="bar" style="margin-top:8px"><i style="width:62%"></i></div>
+          <div class="meta"><span class="pill vio">En cours</span><span class="pill mut">+5 XP / exercice</span></div>
         </div>
       </div>
       <div class="node lock">
-        <div class="dot">🔒</div>
-        <div class="box"><h3 class="ct">Approfondir</h3><div class="sub">Cas particuliers · 15 min</div></div>
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="box">
+          <h3 class="ct">Approfondir</h3>
+          <div class="meta"><span class="pill mut">Cas particuliers</span><span class="pill mut">15 min</span></div>
+        </div>
       </div>
       <div class="node lock">
-        <div class="dot">🏆</div>
-        <div class="box"><h3 class="ct">Défi final</h3><div class="sub">Chronométré · +15 XP</div></div>
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 8 6 8 6m10 3h1.5a2.5 2.5 0 0 0 0-5C17 4 16 6 16 6M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22m10-7.34V17c0 .55.47.98.97 1.21C19.15 18.75 20 20.24 20 22m-10-8c1.5 1 3.5 1 5 0"/></svg></div>
+        <div class="box">
+          <h3 class="ct">Défi final</h3>
+          <div class="meta"><span class="pill mut">Chronométré</span><span class="pill gold">+15 XP</span></div>
+        </div>
       </div>
     </div>
     <div class="foot">Aperçu — données de démonstration</div>
   </section>
 
-  <!-- ============ ÉCRAN EXERCICE ============ -->
+  <!-- ============ EXERCICE ============ -->
   <section class="screen" id="scr-quiz">
-    <div class="kicker">S'entraîner · Exercice 3/8</div>
-    <h1 class="title">Question</h1>
+    <div class="kicker">S'entraîner · Question 3 / 8</div>
+    <h1 class="title">QCM</h1>
 
-    <div class="card glow">
-      <p style="font-size:15px;font-weight:700;line-height:1.5">Quelle est la représentation graphique d'une fonction affine&nbsp;?</p>
+    <div class="card">
+      <p class="qtext">Quelle est la représentation graphique d'une fonction affine&nbsp;?</p>
+      <div class="row" style="margin-top:9px"><span class="pill blue">Difficulté 2/5</span><span class="pill mut">+5 XP</span></div>
     </div>
 
     <div id="opts">
@@ -280,66 +348,85 @@
     </div>
 
     <div class="explain" id="explain">
-      ✅ <b>Une ligne droite.</b> Une fonction affine <i>f(x) = ax + b</i> est toujours représentée par une droite :
-      <i>a</i> est le coefficient directeur (la pente) et <i>b</i> l'ordonnée à l'origine.
-      La parabole correspond au carré (<i>x²</i>) — confusion fréquente à éviter&nbsp;!
-      <div style="margin-top:10px"><button class="btn" style="padding:9px 16px;font-size:12px" onclick="nextQ()">Exercice suivant →</button></div>
+      <b>Réponse correcte : B — une ligne droite.</b><br>
+      Une fonction affine s'écrit <i>f(x) = ax + b</i> : sa représentation graphique est toujours une droite.
+      <i>a</i> est le coefficient directeur (la pente), <i>b</i> l'ordonnée à l'origine.
+      <div class="why">⚠️ Confusion fréquente : la parabole correspond à la fonction carré (<i>x²</i>). Si tu as répondu A, revois la distinction « affine / carré » — elle sera ajoutée à tes points à retravailler.</div>
+      <button class="btn" style="margin-top:11px;padding:9px 14px;font-size:12px" onclick="nextQ()">Question suivante</button>
     </div>
-    <div class="foot">Aperçu — la correction détaillée est le cœur du système d'exercices</div>
+    <div class="foot">Aperçu — la correction expliquée est au cœur du système d'exercices</div>
   </section>
 
-  <!-- ============ ÉCRAN RÉCOMPENSES ============ -->
+  <!-- ============ RÉCOMPENSES ============ -->
   <section class="screen" id="scr-gifts">
-    <div class="kicker">Progression · Niveau 4 — Érudit</div>
+    <div class="kicker">Progression</div>
     <h1 class="title">Mes récompenses</h1>
 
-    <div class="card glow">
-      <div class="row">
-        <div class="grow">
-          <h3 class="ct">Barre de niveau</h3>
-          <div class="sub">240 XP avant le niveau 5 — Expert</div>
+    <div class="lvlcard">
+      <div class="top">
+        <div>
+          <div class="pill vio" style="margin-bottom:6px">Niveau 4</div>
+          <div class="lvl">Érudit</div>
         </div>
-        <span class="pill vio">Nv 4</span>
+        <div style="text-align:right">
+          <div class="num" style="font-size:13px;font-weight:700">760 / 1000 XP</div>
+          <div class="sub">240 XP avant Niv 5 · Expert</div>
+        </div>
       </div>
-      <div class="bar" style="margin-top:11px"><i style="width:68%"></i></div>
+      <div class="bar" style="margin-top:12px"><i style="width:76%"></i></div>
     </div>
 
-    <div class="kicker" style="margin:14px 0 9px">Coffres à ouvrir</div>
-    <div class="grid2 stagger">
-      <div class="gift open" onclick="openChest(this)">
-        <span class="em">🎁</span><b>Coffre du chapitre</b><span>Chapitre terminé</span>
+    <div class="section-h"><h2>Coffres</h2></div>
+    <div class="grid2">
+      <div class="gift" onclick="openChest(this)">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg></span>
+        <b>Coffre du chapitre</b><span>Chapitre terminé</span>
       </div>
-      <div class="gift" style="opacity:.55;cursor:default">
-        <span class="em">🔒</span><b>Coffre mystère</b><span>5 leçons terminées</span>
+      <div class="gift locked">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <b>Coffre mystère</b><span>5 leçons restantes</span>
       </div>
     </div>
 
-    <div class="kicker" style="margin:14px 0 9px">Collection</div>
-    <div class="grid2 stagger">
-      <div class="gift" style="cursor:default"><span class="em">🦉</span><b>Compagnon : Hibou</b><span>Rare · équipé</span></div>
-      <div class="gift" style="cursor:default"><span class="em">🏅</span><b>Badge Série 7</b><span>Obtenu</span></div>
-      <div class="gift" style="cursor:default"><span class="em">🖼️</span><b>Cadre Nébuleuse</b><span>Épique</span></div>
-      <div class="gift" style="opacity:.5;cursor:default"><span class="em">❓</span><b>Avatar légendaire</b><span>500 XP restants</span></div>
+    <div class="section-h"><h2>Collection</h2><span class="pill mut">3 obtenus</span></div>
+    <div class="grid2">
+      <div class="gift owned" style="cursor:default">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <b>Cadre Nébuleuse</b><span>Épique · équipé</span>
+      </div>
+      <div class="gift owned" style="cursor:default">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 8 6 8 6m10 3h1.5a2.5 2.5 0 0 0 0-5C17 4 16 6 16 6M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22m10-7.34V17c0 .55.47.98.97 1.21C19.15 18.75 20 20.24 20 22m-10-8c1.5 1 3.5 1 5 0"/></svg></span>
+        <b>Badge Série 7</b><span>Obtenu</span>
+      </div>
+      <div class="gift owned" style="cursor:default">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 3 2 5 2 7h12c0-2 2-4 2-7a8 8 0 0 0-8-8z"/><path d="M9 21h6M10 17v2m4-2v2"/></svg></span>
+        <b>Compagnon Hibou</b><span>Rare · équipé</span>
+      </div>
+      <div class="gift locked">
+        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <b>Avatar légendaire</b><span>500 XP restants</span>
+      </div>
     </div>
-    <div class="foot">Aperçu — toutes les récompenses s'obtiennent par la progression, jamais avec de l'argent</div>
+
+    <div class="foot">Aperçu — récompenses obtenues par la progression uniquement, jamais à l'achat</div>
   </section>
 
   <!-- ============ NAV BASSE ============ -->
   <nav class="bnav">
-    <button class="on" data-scr="scr-home" onclick="go('scr-home',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <button class="on" onclick="go('scr-home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       Accueil
     </button>
-    <button data-scr="scr-path" onclick="go('scr-path',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
+    <button onclick="go('scr-path',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
       Parcours
     </button>
-    <button data-scr="scr-quiz" onclick="go('scr-quiz',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+    <button onclick="go('scr-quiz',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
       Exercices
     </button>
-    <button data-scr="scr-gifts" onclick="go('scr-gifts',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>
+    <button onclick="go('scr-gifts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>
       Récompenses
     </button>
   </nav>
@@ -349,7 +436,8 @@
   function go(id, btn){
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
     document.getElementById(id).classList.add('on');
-    document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('on'));
+    if(btn) btn.classList.add('on');
   }
   function answer(el, ok){
     const opts = document.querySelectorAll('#opts .opt');
@@ -363,10 +451,13 @@
     document.querySelectorAll('#opts .opt').forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });
   }
   function openChest(el){
-    const em = el.querySelector('.em');
-    em.textContent = '✨';
-    el.innerHTML = el.innerHTML.replace('Coffre du chapitre','Avatar Nébuleuse !').replace('Chapitre terminé','Obtenu — ajoute-le à ta collection');
-    el.style.animation = 'pop .5s cubic-bezier(.34,1.4,.64,1)';
+    el.classList.add('owned');
+    el.classList.remove('gift:active');
+    el.querySelector('.em svg').innerHTML = '<path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z" stroke-width="1.8"/>';
+    el.querySelector('b').textContent = 'Avatar Nébuleuse !';
+    el.querySelector('span').textContent = 'Obtenu · ajoute-le à ta collection';
+    el.style.borderColor = 'rgba(52,211,153,.5)';
+    el.style.animation = 'slidein .5s cubic-bezier(.34,1.4,.64,1)';
   }
 </script>
 </body>
