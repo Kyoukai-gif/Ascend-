@@ -21,6 +21,8 @@ model User {
   isDemo       Boolean      @default(false)
   settings     UserSettings?
   sessions     Session[]
+  subjects     Subject[]
+  courses      Course[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -46,4 +48,54 @@ model Session {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+model Subject {
+  id        String   @id @default(cuid())
+  name      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses   Course[]
+  createdAt DateTime @default(now())
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Course {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId     String?
+  subject       Subject?  @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  title         String
+  description   String    @default("")
+  sourceType    String    @default("paste")
+  sourceExcerpt String    @default("")
+  analysisMode  String    @default("local")
+  isDemo        Boolean   @default(false)
+  chapters      Chapter[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([subjectId])
+}
+
+model Chapter {
+  id          String    @id @default(cuid())
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  order       Int
+  title       String
+  summary     String    @default("")
+  content     String    @default("")
+  concepts    String    @default("[]")
+  facts       String    @default("[]")
+  objectives  String    @default("[]")
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([courseId])
 }

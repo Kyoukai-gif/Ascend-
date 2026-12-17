@@ -7,6 +7,7 @@ import { resolveSessionUser, SESSION_COOKIE } from './lib/session.js';
 import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { profileRouter } from './routes/profile.js';
+import { coursesRouter } from './routes/courses.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 function main(): void {
@@ -32,6 +33,7 @@ function main(): void {
   app.use('/api', healthRouter(env));
   app.use('/api/auth', authRouter(env));
   app.use('/api', profileRouter());
+  app.use('/api', coursesRouter());
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Route introuvable' });

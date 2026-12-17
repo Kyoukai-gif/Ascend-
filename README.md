@@ -16,7 +16,7 @@ Version en ligne : https://htmlpreview.github.io/?https://raw.githubusercontent.
 - [x] Phase 0 — Dépôt initialisé
 - [ ] Phase 1 — Architecture, design system, navigation
 - [x] Phase 2 — Authentification et profil
-- [ ] Phase 3 — Dashboard et cours
+- [x] Phase 3 — Dashboard et cours
 - [ ] Phase 4 — Parcours pédagogiques et exercices
 - [ ] Phase 5 — XP, niveaux, streak, missions
 - [ ] Phase 6 — Récompenses et boutique
