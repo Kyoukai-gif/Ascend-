@@ -7,10 +7,13 @@ import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { HelpPage } from './pages/HelpPage';
 import { ModulePage } from './pages/ModulePage';
+import { CoursesPage } from './pages/CoursesPage';
+import { CreateCoursePage } from './pages/CreateCoursePage';
+import { CourseDetailPage, ChapterViewPage } from './pages/CourseDetailPage';
 import { MAIN_NAV, FOOTER_NAV } from './components/layout/navItems';
 
 export default function App() {
-  const moduleRoutes = MAIN_NAV.filter((item) => !['/', '/profil'].includes(item.path));
+  const moduleRoutes = MAIN_NAV.filter((item) => !['/', '/profil', '/cours'].includes(item.path));
   const secondaryRoutes = FOOTER_NAV.filter((item) => item.path !== '/parametres');
 
   return (
@@ -22,6 +25,10 @@ export default function App() {
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/parametres" element={<SettingsPage />} />
           <Route path="/aide" element={<HelpPage />} />
+          <Route path="/cours" element={<CoursesPage />} />
+          <Route path="/cours/nouveau" element={<CreateCoursePage />} />
+          <Route path="/cours/:id" element={<CourseDetailPage />} />
+          <Route path="/cours/:id/chapitre/:chapterId" element={<ChapterViewPage />} />
           {moduleRoutes.map(({ path, label, phase, icon }) => (
             <Route
               key={path}

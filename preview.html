@@ -182,6 +182,11 @@
   .field{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:600}
   .linklike{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--vio-soft);cursor:pointer}
   .avatar.lg{width:52px;height:52px;font-size:19px}
+  .textarea-mock{background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:12px 13px;
+    font-size:12px;color:var(--dim);line-height:1.6;cursor:text}
+  .chcard{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:8px}
+  .prog{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+  .prog>i{display:block;height:100%;border-radius:99px;background:var(--grad)}
 
   /* ---------- nav basse ---------- */
   .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
@@ -239,7 +244,7 @@
         </div>
         <div class="bar"><i style="width:62%"></i></div>
       </div>
-      <button class="btn block" style="margin-top:13px" onclick="go('scr-path',this)">
+      <button class="btn block" style="margin-top:13px" onclick="go('scr-courses')">
         Continuer
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </button>
@@ -555,6 +560,92 @@
     <div style="text-align:center;padding-top:6px"><button class="linklike" onclick="go('scr-home',navHome)">← Retour à l'aperçu</button></div>
   </section>
 
+  <!-- ============ MES COURS ============ -->
+  <section class="screen" id="scr-courses">
+    <div class="kicker">Bibliothèque</div>
+    <h1 class="title">Mes cours</h1>
+
+    <div class="card row" onclick="go('scr-path')" style="cursor:pointer">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+      <div class="grow">
+        <h3 class="ct">Les fonctions affines</h3>
+        <div class="sub">Mathématiques · 1/2 chapitres terminés</div>
+        <div class="prog"><i style="width:50%"></i></div>
+      </div>
+    </div>
+
+    <div class="card row" onclick="flash2(this)" style="cursor:pointer">
+      <span class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+      <div class="grow">
+        <h3 class="ct">La Seconde Guerre mondiale</h3>
+        <div class="sub">Histoire · 0/4 chapitres terminés</div>
+        <div class="prog"><i style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <button class="btn block" style="margin-top:6px" onclick="go('scr-create')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      Nouveau cours
+    </button>
+    <div class="foot">Aperçu — tes cours sont stockés dans ton compte (Phase 3)</div>
+  </section>
+
+  <!-- ============ CRÉER UN COURS ============ -->
+  <section class="screen" id="scr-create">
+    <div class="kicker">Étape <span id="stepnum">1</span>/2</div>
+    <h1 class="title" id="createtitle">Coller le texte du cours</h1>
+
+    <div id="create-1">
+      <div class="card">
+        <div class="textarea-mock">Colle ici le texte de ton cours…
+
+« Les fonctions affines
+
+1. Définition
+Une fonction affine est une fonction qui peut se définir
+par f(x) = ax + b…
+
+2. Représentation graphique
+La représentation d'une fonction affine est une ligne
+droite… »</div>
+        <div class="sub" style="margin-top:9px">L'analyse détecte automatiquement : chapitres, définitions, dates, chiffres et matière probable.</div>
+      </div>
+      <button class="btn block" onclick="showAnalysis()">✨ Analyser mon cours</button>
+      <div class="sub" style="text-align:center;margin-top:10px">Import PDF et photo : Phases 9-10 (avec l'IA)</div>
+    </div>
+
+    <div id="create-2" style="display:none">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h3 class="ct">Résultat — corrige avant de valider</h3>
+          <span class="pill cyan">Analyse locale</span>
+        </div>
+        <label class="f-label">Titre du cours</label>
+        <div class="field">Les fonctions affines</div>
+        <label class="f-label">Matière détectée</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
+          <span class="pill vio">Mathématiques</span>
+          <span class="pill mut">Physique-Chimie</span>
+          <span class="pill mut">Général</span>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <b style="font-size:13px">1. Définition</b>
+        <div class="sub" style="margin-top:3px">Une fonction affine est une fonction qui peut se définir par f(x) = ax + b.</div>
+        <div class="sub" style="margin-top:7px;color:var(--gold)">💡 Notion clé : « fonction affine » · Faits : 1799, 5 km</div>
+      </div>
+      <div class="chcard">
+        <b style="font-size:13px">2. Représentation graphique</b>
+        <div class="sub" style="margin-top:3px">La représentation d'une fonction affine est une ligne droite qui passe par (0,b).</div>
+      </div>
+
+      <button class="btn block" style="margin-top:12px" onclick="flash(this)">✓ Valider et créer le cours (2 chapitres)</button>
+      <button class="btn ghost block" style="margin-top:8px" onclick="showAnalysis(true)">← Modifier l'étape 1</button>
+    </div>
+    <div class="foot">Aperçu — tout reste modifiable avant validation, rien n'est inventé</div>
+  </section>
+
   <!-- ============ NAV BASSE ============ -->
   <nav class="bnav">
     <button class="on" onclick="go('scr-home',this)">
@@ -621,6 +712,19 @@
     const t = btn.textContent;
     btn.textContent = 'Enregistré ✓';
     setTimeout(() => btn.textContent = t, 1200);
+  }
+  function flash2(el){
+    el.style.borderColor = 'rgba(139,92,246,.5)';
+    setTimeout(() => el.style.borderColor = '', 900);
+  }
+  function showAnalysis(back){
+    const one = document.getElementById('create-1');
+    const two = document.getElementById('create-2');
+    const on = back === true;
+    one.style.display = on ? '' : 'none';
+    two.style.display = on ? 'none' : '';
+    document.getElementById('stepnum').textContent = on ? '1' : '2';
+    document.getElementById('createtitle').textContent = on ? 'Coller le texte du cours' : "Résultat de l'analyse — corrige avant de valider";
   }
   const navHome = document.querySelector('.bnav button');
 </script>
