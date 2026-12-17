@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASCEND — Aperçu</title>
+<title>ASCEND — Aperçu v2.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,8 +16,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:#e6e5ee;min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;padding:20px;color:var(--ink);
-    -webkit-font-smoothing:antialiased}
+    display:flex;flex-direction:column;align-items:center;padding:20px;color:var(--ink);-webkit-font-smoothing:antialiased}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
   .banner{max-width:402px;width:100%;background:#15171f;color:#9aa1b5;border:1px solid rgba(255,255,255,.07);
@@ -26,32 +25,25 @@
 
   .phone{width:100%;max-width:402px;height:828px;max-height:88vh;background:var(--bg);border-radius:40px;
     border:1px solid #3a3f55;outline:8px solid #0d0f1a;
-    box-shadow:0 32px 80px rgba(8,6,32,.45),0 2px 0 rgba(255,255,255,.04) inset;
-    overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate}
-
-  /* halo discret, unique, très atténué */
+    box-shadow:0 32px 80px rgba(8,6,32,.45);overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate}
   .halo{position:absolute;width:420px;height:300px;border-radius:50%;filter:blur(90px);opacity:.16;
-    background:radial-gradient(circle,#8B5CF6,transparent 70%);top:-140px;left:50%;transform:translateX(-50%);
-    z-index:0;pointer-events:none}
+    background:radial-gradient(circle,#8B5CF6,transparent 70%);top:-140px;left:50%;transform:translateX(-50%);z-index:0;pointer-events:none}
 
-  /* ---------- topbar ---------- */
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;position:relative;z-index:6;
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;position:relative;z-index:6;
     border-bottom:1px solid rgba(255,255,255,.05)}
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo-badge{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 4px 14px rgba(139,92,246,.35)}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo-badge{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(139,92,246,.35)}
   .logo-badge svg{width:16px;height:16px}
   .logo b{font-size:15px;font-weight:800;letter-spacing:.04em}
   .logo span{display:block;font-size:9.5px;font-weight:500;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
   .topinfo{display:flex;align-items:center;gap:10px}
-  .tchip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);
-    font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .tchip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;
+    padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
   .tchip svg{width:13px;height:13px}
   .tchip.xp svg{color:var(--gold)} .tchip.st svg{color:#fb923c}
   .avatar{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--line2);
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--vio-soft)}
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--vio-soft);cursor:pointer}
 
-  /* ---------- écrans ---------- */
   .screen{flex:1;overflow-y:auto;padding:16px 20px 112px;display:none;position:relative;z-index:2;scrollbar-width:none}
   .screen::-webkit-scrollbar{display:none}
   .screen.on{display:block;animation:slidein .32s cubic-bezier(.22,1,.36,1)}
@@ -67,586 +59,308 @@
   .sub{font-size:11.5px;color:var(--mut);line-height:1.5;font-weight:500}
   .num{font-variant-numeric:tabular-nums}
 
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    padding:3px 8px;border-radius:6px}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
   .pill.vio{background:rgba(139,92,246,.14);color:var(--vio-soft)}
   .pill.mint{background:rgba(52,211,153,.12);color:var(--mint)}
   .pill.gold{background:rgba(245,158,11,.12);color:#fbbf24}
-  .pill.blue{background:rgba(59,130,246,.13);color:#93c5fd}
+  .pill.cyan{background:rgba(34,211,238,.13);color:var(--cyan)}
   .pill.mut{background:rgba(148,163,184,.1);color:var(--mut)}
 
   .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
   .bar>i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s cubic-bezier(.22,1,.36,1)}
   .bar.mint>i{background:linear-gradient(90deg,#34d399,#22d3ee)}
-  .bar.gold>i{background:linear-gradient(90deg,#d97706,#fbbf24)}
 
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .stat{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-  .stat .lbl{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
-  .stat .lbl svg{width:12px;height:12px;color:var(--mut)}
+  .stat .lbl{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
   .stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
-  .stat small{font-size:10.5px;color:var(--mint);font-weight:600}
+  .stat small{font-size:10.5px;color:var(--mut);font-weight:600}
 
   .section-h{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px}
-  .section-h h2{font-size:12px;font-weight:700;letter-spacing:.02em}
-  .section-h a{font-size:11px;font-weight:600;color:var(--vio-soft);text-decoration:none}
+  .section-h h2{font-size:12px;font-weight:700}
 
-  /* boutons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
-    font-family:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:10px 16px;color:#fff;
+    font-family:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:11px 16px;color:#fff;
     background:var(--grad);transition:transform .15s,opacity .15s}
   .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   .btn.block{width:100%}
   .btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink)}
+  .btn.mint{background:linear-gradient(120deg,#34d399,#10b981)}
+  .btn.gold{background:linear-gradient(120deg,#f59e0b,#d97706)}
   .btn svg{width:14px;height:14px}
 
-  /* icône de carte */
   .ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
     background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2)}
   .ico svg{width:17px;height:17px;color:var(--vio-soft)}
   .ico.mint{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.2)} .ico.mint svg{color:var(--mint)}
-  .ico.blue{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.2)} .ico.blue svg{color:#93c5fd}
   .ico.gold{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.2)} .ico.gold svg{color:#fbbf24}
 
-  /* ---------- parcours ---------- */
-  .timeline{padding:2px 0}
+  /* parcours */
   .node{display:flex;gap:13px;position:relative;padding-bottom:18px}
-  .node:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:-2px;width:2px;background:var(--line)}
+  .node:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:-2px;width:2px;background:var(--line)}
   .node.done:not(:last-child)::before{background:rgba(52,211,153,.3)}
-  .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-    border:1.5px solid var(--line2);background:var(--bg2);color:var(--dim);font-size:12px;font-weight:700}
-  .dot svg{width:14px;height:14px}
+  .dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    border:1.5px solid var(--line2);background:var(--bg2);color:var(--dim);font-size:13px;font-weight:700;position:relative;z-index:1}
+  .dot svg{width:15px;height:15px}
   .node.done .dot{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.4);color:var(--mint)}
   .node.now .dot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.15)}
-  .node .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .node .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .node.now .box{border-color:rgba(139,92,246,.4)}
-  .node.lock .box{opacity:.5}
-  .node .meta{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chbtn{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;color:var(--ink);
+    font-family:inherit;font-size:11px;font-weight:700;padding:7px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:border-color .15s}
+  .chbtn:hover{border-color:rgba(139,92,246,.5)}
+  .chbtn.vio{border-color:rgba(139,92,246,.5);color:var(--vio-soft)}
 
-  /* ---------- exercice ---------- */
-  .qtext{font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+  /* player */
+  .steps{display:flex;gap:4px;margin-bottom:12px}
+  .steps i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)}
+  .steps i.on{background:var(--grad)}
+  .steps i.done{background:rgba(52,211,153,.6)}
   .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
     border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13px;font-weight:600;color:var(--ink);
-    margin-bottom:8px;cursor:pointer;font-family:inherit;transition:border-color .15s,transform .12s,background .15s}
-  .opt:active{transform:scale(.985)}
+    margin-bottom:8px;cursor:pointer;font-family:inherit;transition:border-color .15s,transform .12s}
+  .opt:disabled{cursor:default}
   .opt .key{width:24px;height:24px;border-radius:7px;border:1px solid var(--line2);color:var(--mut);
     display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .15s}
+  .opt.sel{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+  .opt.sel .key{background:var(--vio);border-color:transparent;color:#fff}
   .opt.good{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
   .opt.good .key{background:var(--mint);border-color:transparent;color:#04241a}
   .opt.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.07)}
   .opt.bad .key{background:#fb7185;border-color:transparent;color:#3d0713}
+  .tin{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+    font-size:13px;font-weight:600;color:var(--ink);font-family:inherit;outline:none;margin-bottom:10px}
+  .tin:focus{border-color:rgba(139,92,246,.55)}
   .explain{border:1px solid rgba(52,211,153,.25);background:rgba(52,211,153,.06);border-radius:12px;
-    padding:13px 14px;font-size:12px;line-height:1.6;color:#dbe2ee;display:none;margin-top:2px}
-  .explain.on{display:block;animation:slidein .3s ease both}
-  .explain b{color:var(--mint)}
-  .explain .why{color:var(--mut);margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+    padding:13px 14px;font-size:12px;line-height:1.6;color:#dbe2ee;margin-bottom:10px}
+  .explain.bad{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.06)}
+  .explain b.ok{color:var(--mint)} .explain b.ko{color:#fb7185}
 
-  /* ---------- récompenses ---------- */
-  .lvlcard{background:var(--card);border:1px solid rgba(139,92,246,.35);border-radius:var(--r);padding:16px;
-    box-shadow:0 0 40px rgba(139,92,246,.08)}
-  .lvlcard .top{display:flex;align-items:baseline;justify-content:space-between}
-  .lvlcard .lvl{font-size:22px;font-weight:800;letter-spacing:-.02em}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;
-    cursor:pointer;transition:transform .15s,border-color .15s}
-  .gift:active{transform:scale(.97)}
-  .gift .em{width:40px;height:40px;margin:0 auto 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25)}
-  .gift .em svg{width:19px;height:19px;color:#fbbf24}
-  .gift b{font-size:12px;display:block;font-weight:700}
-  .gift span{font-size:10.5px;color:var(--mut);font-weight:500}
-  .gift.owned .em{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22)}
-  .gift.owned .em svg{color:var(--mint)}
-  .gift.locked{opacity:.45;cursor:default}
-  .gift.locked .em{background:rgba(148,163,184,.06);border-color:var(--line)}
-  .gift.locked .em svg{color:var(--dim)}
+  /* association */
+  .assoc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .assoc button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 11px;
+    font-size:11px;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;line-height:1.45;transition:border-color .15s}
+  .assoc button.sel{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.12)}
+  .assoc button.used{opacity:.45;border-style:dashed;cursor:default}
 
-  /* heatmap */
-  .heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:3.5px}
-  .hm{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.06)}
-  .hm.l1{background:rgba(139,92,246,.3)}.hm.l2{background:rgba(139,92,246,.55)}.hm.l3{background:#8B5CF6}
+  /* ordre */
+  .orditem{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin-bottom:7px}
+  .orditem .idx{width:22px;height:22px;border-radius:7px;background:rgba(139,92,246,.15);color:var(--vio-soft);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+  .orditem span{flex:1;min-width:0;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .orditem button{background:none;border:none;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 4px;font-family:inherit}
+  .orditem button:disabled{opacity:.3;cursor:default}
 
-  /* ---------- profil & paramètres ---------- */
-  .opt-sel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 8px;
-    font-family:inherit;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;transition:all .15s}
-  .opt-sel.on{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.14);color:var(--vio-soft)}
-  .switch{width:44px;height:26px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);
-    position:relative;cursor:pointer;flex-shrink:0;transition:background .15s}
-  .switch span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:all .18s}
-  .switch.on{background:var(--vio);border-color:transparent}
-  .switch.on span{left:21px;background:#fff}
-  .tabbtn{background:none;border:none;font-family:inherit;padding:9px 6px;border-radius:8px;font-size:12.5px;
-    font-weight:700;color:var(--mut);cursor:pointer;transition:all .15s}
-  .tabbtn.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3)}
-  .f-label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:11px 0 5px}
-  .field{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:600}
-  .linklike{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--vio-soft);cursor:pointer}
-  .avatar.lg{width:52px;height:52px;font-size:19px}
-  .textarea-mock{background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:12px 13px;
-    font-size:12px;color:var(--dim);line-height:1.6;cursor:text}
-  .chcard{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:8px}
-  .prog{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-  .prog>i{display:block;height:100%;border-radius:99px;background:var(--grad)}
-
-  /* ---------- nav basse ---------- */
   .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
     padding:8px 10px 22px;background:rgba(13,18,36,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
   .bnav button{background:none;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;
-    gap:4px;font-size:9px;font-weight:600;letter-spacing:.02em;font-family:inherit;cursor:pointer;padding:5px 10px;border-radius:10px;
-    transition:color .15s}
+    gap:4px;font-size:9px;font-weight:600;font-family:inherit;cursor:pointer;padding:5px 10px;border-radius:10px;transition:color .15s}
   .bnav button svg{width:19px;height:19px}
   .bnav button.on{color:var(--vio-soft)}
   .bnav button.on::after{content:"";width:14px;height:2px;border-radius:99px;background:var(--grad);margin-top:2px}
 
-  .foot{font-size:10px;color:var(--dim);text-align:center;padding:14px 20px 4px;position:relative;z-index:2;font-weight:500}
+  .foot{font-size:10px;color:var(--dim);text-align:center;padding:12px 20px 4px;position:relative;z-index:2;font-weight:500}
+  .textarea{width:100%;min-height:150px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    padding:12px;font-size:12.5px;color:var(--ink);font-family:inherit;line-height:1.6;resize:vertical;outline:none}
+  .textarea:focus{border-color:rgba(139,92,246,.55)}
+  .linklike{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--vio-soft);cursor:pointer}
+  .bigempty{text-align:center;padding:40px 20px}
+  .bigempty .em{font-size:34px;margin-bottom:10px}
+
+  /* plans abonnement */
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;position:relative;transition:border-color .15s}
+  .plan.featured{border-color:rgba(139,92,246,.55);background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(24,36,59,.9) 55%)}
+  .plan .ptag{position:absolute;top:-9px;right:14px;background:var(--grad);color:#fff;font-size:9px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+  .plan .pprice{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .plan .pprice small{font-size:11.5px;font-weight:600;color:var(--mut)}
+  .plan ul{list-style:none;margin:10px 0 12px}
+  .plan li{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;font-weight:500;color:#dbe2ee;line-height:1.5;padding:3.5px 0}
+  .plan li svg{width:13px;height:13px;flex-shrink:0;margin-top:2px;color:var(--mint)}
+  .plan li.off{color:var(--dim)} .plan li.off svg{color:var(--dim)}
+
+  /* modal + toast */
+  .mwrap{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(5,8,18,.6);backdrop-filter:blur(3px)}
+  .mwrap.on{display:flex}
+  .modal{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:20px 20px 0 0;padding:20px 18px 26px;animation:mup .28s cubic-bezier(.22,1,.36,1)}
+  @keyframes mup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-size:16px;font-weight:800;margin-bottom:8px}
+  .modal .mtxt{font-size:12px;color:var(--mut);line-height:1.6;margin-bottom:14px}
+  .toast{position:absolute;left:50%;transform:translateX(-50%) translateY(8px);bottom:96px;z-index:50;background:#1c2742;
+    border:1px solid var(--line2);color:var(--ink);font-size:11.5px;font-weight:600;padding:9px 14px;border-radius:99px;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:85%;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .gift-open{text-align:center;padding:18px 0 6px}
+  .gift-open .gem{font-size:52px;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
 
 <div class="banner">
-  <b>ASCEND — Aperçu de démonstration</b> · Phase 2 incluse : connexion, profil et paramètres.
-  Toutes les valeurs sont fictives ; l'application réelle calcule tout à partir de tes données.
+  <b>ASCEND — Aperçu v2.5 · démo jouable</b><br>
+  Colle vraiment ton cours dans « Créer » : le parcours et les 7 formats d'exercices sont générés depuis TON texte, tout est cliquable.
 </div>
 
 <div class="phone">
   <div class="halo"></div>
 
   <div class="topbar">
-    <div class="logo">
+    <div class="logo" onclick="go('scr-home',navHome)">
       <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
-      <div><b>ASCEND</b><span>Apprendre autrement</span></div>
+      <div><b>ASCEND</b><span id="top-sub">v2.5 · démo</span></div>
     </div>
     <div class="topinfo">
-      <span class="tchip xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span class="num">1 240</span></span>
-      <span class="tchip st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="num">7</span></span>
-      <span class="avatar" onclick="go('scr-profile')" style="cursor:pointer" title="Voir le profil">L</span>
+      <span class="tchip xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span class="num" id="xp">0</span></span>
+      <span class="avatar" onclick="go('scr-profile')">L</span>
     </div>
   </div>
 
   <!-- ============ ACCUEIL ============ -->
   <section class="screen on" id="scr-home">
-    <div class="kicker">Mardi 17 décembre</div>
-    <h1 class="title">Bonjour Léa</h1>
+    <div class="kicker">Démo jouable</div>
+    <h1 class="title">Bonjour Léa 👋</h1>
 
-    <div class="card">
+    <div class="card" style="border-color:rgba(139,92,246,.4)">
       <div class="row">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div class="grow">
-          <div class="pill vio" style="margin-bottom:6px">Objectif · dans 4 jours</div>
-          <h3 class="ct">Contrôle — Les fonctions affines</h3>
-          <div class="sub">Mathématiques · Chapitre 3</div>
+          <div class="pill vio" style="margin-bottom:7px">🎯 Commence ici</div>
+          <h3 class="ct">Colle ton cours, joue ton parcours</h3>
+          <div class="sub" style="margin-top:4px">Flashcards, QCM, vrai/faux, trous, réponse courte, association, chronologie — générés depuis ton texte.</div>
         </div>
       </div>
-      <div style="margin-top:13px">
-        <div class="row" style="justify-content:space-between;margin-bottom:6px">
-          <span class="sub">Progression du chapitre</span>
-          <span class="sub num" style="color:var(--ink);font-weight:700">62 %</span>
-        </div>
-        <div class="bar"><i style="width:62%"></i></div>
-      </div>
-      <button class="btn block" style="margin-top:13px" onclick="go('scr-courses')">
-        Continuer
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </button>
+      <button class="btn block" style="margin-top:13px" onclick="go('scr-create')">✨ Coller mon cours et générer</button>
     </div>
 
-    <div class="section-h"><h2>Statistiques</h2><a href="#" onclick="return false">Détails</a></div>
-    <div class="stats">
-      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>XP total</span><b class="num">1 240</b><small>+86 cette semaine</small></div>
-      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Série</span><b class="num">7 jours</b><small>Record : 12</small></div>
-      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Leçons</span><b class="num">14</b><small>3 cette semaine</small></div>
-      <div class="stat"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>Réussite</span><b class="num">83 %</b><small>+2 pts</small></div>
-    </div>
+    <div class="section-h"><h2>Reprendre</h2></div>
+    <div id="home-resume"></div>
 
-    <div class="section-h"><h2>Missions du jour</h2><span class="pill mut">1/3</span></div>
     <div class="card flat">
-      <div class="row">
-        <span class="ico mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <div class="grow"><h3 class="ct">Terminer une leçon</h3>
-        <div class="bar mint" style="margin-top:6px"><i style="width:100%"></i></div></div>
-        <span class="pill mint">Fait</span>
-      </div>
-      <div class="row" style="margin-top:13px">
-        <span class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
-        <div class="grow"><h3 class="ct">Réussir 3 exercices</h3>
-        <div class="bar" style="margin-top:6px"><i style="width:66%"></i></div></div>
-        <span class="sub num">2/3</span>
-      </div>
-      <div class="row" style="margin-top:13px">
-        <span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
-        <div class="grow"><h3 class="ct">Atteindre 50 XP</h3>
-        <div class="bar gold" style="margin-top:6px"><i style="width:44%"></i></div></div>
-        <span class="sub num">22/50</span>
+      <h3 class="ct" style="margin-bottom:8px">Statistiques de la session</h3>
+      <div class="stats">
+        <div class="stat"><span class="lbl">Réponses correctes</span><b class="num" id="st-correct">0</b></div>
+        <div class="stat"><span class="lbl">Activités jouées</span><b class="num" id="st-played">0</b></div>
       </div>
     </div>
-
-    <div class="section-h"><h2>Activité</h2><span class="pill mut">30 derniers jours</span></div>
-    <div class="card flat">
-      <div class="heatmap">
-        <div class="hm l1"></div><div class="hm"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l3"></div><div class="hm l2"></div><div class="hm"></div>
-        <div class="hm l1"></div><div class="hm l2"></div><div class="hm l3"></div><div class="hm l1"></div><div class="hm l2"></div><div class="hm"></div><div class="hm l1"></div>
-        <div class="hm l3"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l2"></div><div class="hm l3"></div><div class="hm l2"></div><div class="hm l1"></div>
-        <div class="hm l2"></div><div class="hm l3"></div><div class="hm"></div><div class="hm l2"></div><div class="hm l1"></div><div class="hm l3"></div><div class="hm l2"></div>
-      </div>
-    </div>
-
-    <div class="section-h"><h2>Prochaine récompense</h2></div>
-    <div class="card flat">
-      <div class="row">
-        <span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg></span>
-        <div class="grow">
-          <h3 class="ct">Coffre du chapitre</h3>
-          <div class="sub">Termine « Les fonctions affines »</div>
-          <div class="bar gold" style="margin-top:7px"><i style="width:62%"></i></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="foot">Aperçu — données de démonstration</div>
+    <div class="foot">Démo locale — aucune donnée envoyée sur Internet</div>
   </section>
 
   <!-- ============ PARCOURS ============ -->
   <section class="screen" id="scr-path">
-    <div class="kicker">Mathématiques · Chapitre 3</div>
-    <h1 class="title">Les fonctions affines</h1>
-
-    <div class="timeline">
-      <div class="node done">
-        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <div class="box">
-          <h3 class="ct">Comprendre — la notion</h3>
-          <div class="meta"><span class="pill mut">Découverte</span><span class="pill mut">10 min</span><span class="pill mint">Terminé</span></div>
-        </div>
-      </div>
-      <div class="node done">
-        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <div class="box">
-          <h3 class="ct">Retenir — flashcards</h3>
-          <div class="meta"><span class="pill mut">Mémorisation</span><span class="pill mut">8 min</span><span class="pill mint">Terminé</span></div>
-        </div>
-      </div>
-      <div class="node now">
-        <div class="dot num">4</div>
-        <div class="box">
-          <h3 class="ct">S'entraîner — exercices</h3>
-          <div class="sub" style="margin-top:2px">8 exercices · en cours</div>
-          <div class="bar" style="margin-top:8px"><i style="width:62%"></i></div>
-          <div class="meta"><span class="pill vio">En cours</span><span class="pill mut">+5 XP / exercice</span></div>
-        </div>
-      </div>
-      <div class="node lock">
-        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <div class="box">
-          <h3 class="ct">Approfondir</h3>
-          <div class="meta"><span class="pill mut">Cas particuliers</span><span class="pill mut">15 min</span></div>
-        </div>
-      </div>
-      <div class="node lock">
-        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 8 6 8 6m10 3h1.5a2.5 2.5 0 0 0 0-5C17 4 16 6 16 6M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22m10-7.34V17c0 .55.47.98.97 1.21C19.15 18.75 20 20.24 20 22m-10-8c1.5 1 3.5 1 5 0"/></svg></div>
-        <div class="box">
-          <h3 class="ct">Défi final</h3>
-          <div class="meta"><span class="pill mut">Chronométré</span><span class="pill gold">+15 XP</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="foot">Aperçu — données de démonstration</div>
+    <div class="kicker" id="path-kicker">Mes parcours</div>
+    <h1 class="title" id="path-title">Aucun parcours</h1>
+    <div id="path-body"></div>
+    <div class="foot">Parcours généré depuis ton texte collé</div>
   </section>
 
-  <!-- ============ EXERCICE ============ -->
-  <section class="screen" id="scr-quiz">
-    <div class="kicker">S'entraîner · Question 3 / 8</div>
-    <h1 class="title">QCM</h1>
-
-    <div class="card">
-      <p class="qtext">Quelle est la représentation graphique d'une fonction affine&nbsp;?</p>
-      <div class="row" style="margin-top:9px"><span class="pill blue">Difficulté 2/5</span><span class="pill mut">+5 XP</span></div>
-    </div>
-
-    <div id="opts">
-      <button class="opt" onclick="answer(this,false)"><span class="key">A</span>Une courbe en forme de parabole</button>
-      <button class="opt" onclick="answer(this,true)"><span class="key">B</span>Une ligne droite</button>
-      <button class="opt" onclick="answer(this,false)"><span class="key">C</span>Une hyperbole</button>
-      <button class="opt" onclick="answer(this,false)"><span class="key">D</span>Une courbe exponentielle</button>
-    </div>
-
-    <div class="explain" id="explain">
-      <b>Réponse correcte : B — une ligne droite.</b><br>
-      Une fonction affine s'écrit <i>f(x) = ax + b</i> : sa représentation graphique est toujours une droite.
-      <i>a</i> est le coefficient directeur (la pente), <i>b</i> l'ordonnée à l'origine.
-      <div class="why">⚠️ Confusion fréquente : la parabole correspond à la fonction carré (<i>x²</i>). Si tu as répondu A, revois la distinction « affine / carré » — elle sera ajoutée à tes points à retravailler.</div>
-      <button class="btn" style="margin-top:11px;padding:9px 14px;font-size:12px" onclick="nextQ()">Question suivante</button>
-    </div>
-    <div class="foot">Aperçu — la correction expliquée est au cœur du système d'exercices</div>
+  <!-- ============ PLAYER ============ -->
+  <section class="screen" id="scr-play">
+    <div class="kicker" id="pl-kicker">Parcours · Étape 1/7</div>
+    <h1 class="title" id="pl-title">Entraînement</h1>
+    <div id="pl-body"></div>
   </section>
 
-  <!-- ============ RÉCOMPENSES ============ -->
+  <!-- ============ CRÉER (fonctionnel) ============ -->
+  <section class="screen" id="scr-create">
+    <div class="kicker">Nouveau cours</div>
+    <h1 class="title">Colle ton texte</h1>
+    <div id="create-body"></div>
+  </section>
+
+  <!-- ============ EXERCICES HUB ============ -->
+  <section class="screen" id="scr-exohub">
+    <div class="kicker">Entraînement</div>
+    <h1 class="title">Exercices</h1>
+    <div id="exohub-body"></div>
+    <div class="foot">Les notions manquées reviennent jusqu'à être maîtrisées</div>
+  </section>
+
+  <!-- ============ RÉCOMPENSES (statique) ============ -->
   <section class="screen" id="scr-gifts">
     <div class="kicker">Progression</div>
     <h1 class="title">Mes récompenses</h1>
-
-    <div class="lvlcard">
-      <div class="top">
-        <div>
-          <div class="pill vio" style="margin-bottom:6px">Niveau 4</div>
-          <div class="lvl">Érudit</div>
-        </div>
-        <div style="text-align:right">
-          <div class="num" style="font-size:13px;font-weight:700">760 / 1000 XP</div>
-          <div class="sub">240 XP avant Niv 5 · Expert</div>
-        </div>
+    <div class="card" style="border-color:rgba(139,92,246,.35)">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="pill vio" style="margin-bottom:6px">Niveau 1</div><div style="font-size:20px;font-weight:800">Débutant</div></div>
+        <div style="text-align:right"><div class="num" style="font-size:13px;font-weight:700"><span id="lvl-xp">0</span> XP</div><div class="sub">Gagne des XP en jouant (Phase 5)</div></div>
       </div>
-      <div class="bar" style="margin-top:12px"><i style="width:76%"></i></div>
+      <div class="bar" style="margin-top:12px"><i id="lvl-bar" style="width:0%"></i></div>
     </div>
-
-    <div class="section-h"><h2>Coffres</h2></div>
-    <div class="grid2">
-      <div class="gift" onclick="openChest(this)">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg></span>
-        <b>Coffre du chapitre</b><span>Chapitre terminé</span>
-      </div>
-      <div class="gift locked">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-        <b>Coffre mystère</b><span>5 leçons restantes</span>
-      </div>
+    <div class="kicker" style="margin:14px 0 9px">Cadeaux à débloquer</div>
+    <div class="card flat row" style="cursor:pointer" id="chest-card" onclick="openChest()">
+      <span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg></span>
+      <div class="grow"><h3 class="ct">Coffre du premier chapitre</h3><div class="sub" id="chest-sub">Termine un chapitre (≥ 70 %) pour l'ouvrir — clique pour vérifier</div></div>
     </div>
-
-    <div class="section-h"><h2>Collection</h2><span class="pill mut">3 obtenus</span></div>
-    <div class="grid2">
-      <div class="gift owned" style="cursor:default">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-        <b>Cadre Nébuleuse</b><span>Épique · équipé</span>
-      </div>
-      <div class="gift owned" style="cursor:default">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 8 6 8 6m10 3h1.5a2.5 2.5 0 0 0 0-5C17 4 16 6 16 6M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22m10-7.34V17c0 .55.47.98.97 1.21C19.15 18.75 20 20.24 20 22m-10-8c1.5 1 3.5 1 5 0"/></svg></span>
-        <b>Badge Série 7</b><span>Obtenu</span>
-      </div>
-      <div class="gift owned" style="cursor:default">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 3 2 5 2 7h12c0-2 2-4 2-7a8 8 0 0 0-8-8z"/><path d="M9 21h6M10 17v2m4-2v2"/></svg></span>
-        <b>Compagnon Hibou</b><span>Rare · équipé</span>
-      </div>
-      <div class="gift locked">
-        <span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-        <b>Avatar légendaire</b><span>500 XP restants</span>
-      </div>
-    </div>
-
-    <div class="foot">Aperçu — récompenses obtenues par la progression uniquement, jamais à l'achat</div>
+    <div id="gift-collection"></div>
+    <div class="foot">Récompenses obtenues par la progression uniquement</div>
   </section>
 
   <!-- ============ PROFIL ============ -->
   <section class="screen" id="scr-profile">
     <div class="kicker">Ton espace</div>
     <h1 class="title">Profil</h1>
-
-    <div class="card">
-      <div class="row">
-        <span class="avatar" style="width:56px;height:56px;font-size:20px;border-radius:50%">L</span>
-        <div class="grow">
-          <h3 class="ct" style="font-size:16px">Léa</h3>
-          <div class="sub">lea@exemple.fr</div>
-          <div class="meta" style="display:flex;gap:6px;margin-top:7px">
-            <span class="pill vio">Niveau 1 · Débutant</span>
-            <span class="pill gold">Compte démo</span>
-          </div>
-        </div>
+    <div class="card row">
+      <span class="avatar" style="width:52px;height:52px;font-size:19px;cursor:pointer" onclick="showAvatarModal()">L</span>
+      <div class="grow">
+        <h3 class="ct" style="font-size:16px">Léa</h3>
+        <div class="sub">Compte de démonstration</div>
+        <div class="chips"><span class="pill vio">Niveau 1 · Débutant</span><span class="pill" id="plan-pill">Formule Gratuit</span></div>
       </div>
     </div>
-
     <div class="card">
-      <h3 class="ct" style="margin-bottom:3px">Identité</h3>
-      <div class="sub" style="margin-bottom:11px">Ton prénom, utilisé partout dans l'application.</div>
-      <label class="sub" style="display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Prénom</label>
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:600">Léa</div>
-      <button class="btn" style="margin-top:11px;padding:10px 16px;font-size:12px" onclick="flash(this)">Enregistrer</button>
+      <h3 class="ct" style="margin-bottom:4px">Abonnement</h3>
+      <div class="sub" id="plan-desc">Formule Gratuit — 1 cours actif, 7 formats d'exercices, progression locale.</div>
+      <button class="btn ghost block" style="margin-top:10px" onclick="go('scr-premium',navPremium)">Gérer mon abonnement</button>
     </div>
-
-    <div class="section-h"><h2>Statistiques</h2></div>
-    <div class="stats">
-      <div class="stat"><span class="lbl">XP total</span><b class="num">0</b><small style="color:var(--mut)">Phase 5</small></div>
-      <div class="stat"><span class="lbl">Leçons</span><b class="num">0</b><small style="color:var(--mut)">Phase 4</small></div>
-      <div class="stat"><span class="lbl">Badges</span><b class="num">0</b><small style="color:var(--mut)">Phase 6</small></div>
-      <div class="stat"><span class="lbl">Réussite</span><b>—</b><small style="color:var(--mut)">Phase 7</small></div>
-    </div>
-
-    <div class="card flat" style="margin-top:14px">
-      <div class="sub" style="line-height:1.6">🔒 Ton mot de passe est stocké sous forme de hash cryptographique, tes sessions utilisent des cookies httpOnly, et tes données restent privées.</div>
-    </div>
-
-    <button class="btn ghost" style="width:100%;margin-top:4px" onclick="go('scr-login')">Se déconnecter</button>
+    <div class="card flat sub" style="line-height:1.6">Dans l'application réelle (Phases 2-3 livrées) : mot de passe haché, sessions sécurisées, cours stockés dans ta base.</div>
     <div class="foot">Aperçu — données de démonstration</div>
   </section>
 
-  <!-- ============ PARAMÈTRES ============ -->
-  <section class="screen" id="scr-settings">
-    <div class="kicker">Préférences</div>
-    <h1 class="title">Paramètres</h1>
+  <!-- ============ PREMIUM ============ -->
+  <section class="screen" id="scr-premium">
+    <div class="kicker">Abonnement</div>
+    <h1 class="title">Choisis ta formule</h1>
+    <div class="sub" style="margin:-6px 0 14px">Passe Premium quand tu veux. Aucun paiement dans cette démo : la sélection est simulée et clairement identifiée.</div>
 
-    <div class="card">
-      <h3 class="ct" style="margin-bottom:3px">Objectif quotidien</h3>
-      <div class="sub" style="margin-bottom:11px">XP visés chaque jour pour valider ta série.</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px" id="goals">
-        <button class="opt-sel" onclick="pick(this)">20 XP</button>
-        <button class="opt-sel on" onclick="pick(this)">50 XP</button>
-        <button class="opt-sel" onclick="pick(this)">100 XP</button>
-        <button class="opt-sel" onclick="pick(this)">200 XP</button>
+    <div class="plan" id="plan-free">
+      <div class="row" style="justify-content:space-between">
+        <div><h3 class="ct" style="font-size:15px">Gratuit</h3><div class="sub">Pour découvrir et réviser</div></div>
+        <div class="pprice">0 €</div>
       </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1 cours actif avec parcours complet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>7 formats d'exercices jouables</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suivi de progression et bilan par chapitre</li>
+        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Analyse IA avancée (résumés, fiches)</li>
+        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Révisions espacées multi-matières</li>
+      </ul>
+      <button class="btn ghost block" id="btn-free" onclick="choosePlan('free')">Formule actuelle</button>
     </div>
 
-    <div class="card">
-      <h3 class="ct" style="margin-bottom:11px">Apparence</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="themes">
-        <button class="opt-sel on" onclick="pick(this)">Sombre</button>
-        <button class="opt-sel" onclick="pick(this)">Clair</button>
+    <div class="plan featured" id="plan-premium">
+      <span class="ptag">Recommandé</span>
+      <div class="row" style="justify-content:space-between">
+        <div><h3 class="ct" style="font-size:15px">Premium</h3><div class="sub">Pour apprendre sérieusement</div></div>
+        <div class="pprice">7,99 € <small>/ mois</small></div>
       </div>
+      <div class="sub" style="margin-top:2px">ou 79,99 €/an — 2 mois offerts</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cours illimités, tous synchronisés</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Analyse IA complète : fiches, résumés, plan détaillé</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Révisions espacées multi-matières (SM-2)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Statistiques avancées et objectifs hebdo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Thèmes premium et support prioritaire</li>
+      </ul>
+      <button class="btn block" id="btn-premium" onclick="choosePlan('premium')">Passer Premium — 7,99 €/mois</button>
     </div>
-
-    <div class="card row">
-      <div class="grow">
-        <h3 class="ct">Rappel hebdomadaire</h3>
-        <div class="sub">Un récapitulatif chaque lundi.</div>
-      </div>
-      <button class="switch on" onclick="this.classList.toggle('on')"><span></span></button>
-    </div>
-
-    <div class="card">
-      <h3 class="ct" style="margin-bottom:3px">Session</h3>
-      <div class="sub" style="margin-bottom:11px">Connectée avec le compte de démonstration.</div>
-      <button class="btn ghost" style="padding:9px 14px;font-size:12px" onclick="go('scr-login')">Se déconnecter</button>
-    </div>
-    <div class="foot">Aperçu — préférences persistées dans ton compte</div>
+    <div class="foot">Sans engagement · Annulable à tout moment · Paiement géré par l'app store ou le site, jamais dans l'aperçu</div>
   </section>
 
-  <!-- ============ CONNEXION ============ -->
-  <section class="screen" id="scr-login">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 22px;text-align:center">
-      <span class="logo-badge" style="width:46px;height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
-      <div>
-        <div style="font-size:22px;font-weight:800;letter-spacing:-.02em">ASCEND</div>
-        <div class="sub">Apprendre autrement, progresser chaque jour.</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border-radius:10px;padding:4px;margin-bottom:14px">
-        <button class="tabbtn on" onclick="tab(this,'f-login')">Se connecter</button>
-        <button class="tabbtn" onclick="tab(this,'f-register')">Créer un compte</button>
-      </div>
-
-      <div id="f-login">
-        <label class="f-label">Adresse e-mail</label>
-        <div class="field">lea@exemple.fr</div>
-        <label class="f-label">Mot de passe</label>
-        <div class="field">••••••••••</div>
-        <button class="btn" style="width:100%;margin-top:15px" onclick="flash(this)">Se connecter</button>
-      </div>
-
-      <div id="f-register" style="display:none">
-        <label class="f-label">Prénom</label>
-        <div class="field">Léa</div>
-        <label class="f-label">Adresse e-mail</label>
-        <div class="field">lea@exemple.fr</div>
-        <label class="f-label">Mot de passe</label>
-        <div class="field">8 caractères minimum</div>
-        <button class="btn" style="width:100%;margin-top:15px" onclick="flash(this)">Créer mon compte</button>
-      </div>
-    </div>
-
-    <div class="card" style="text-align:center">
-      <div class="sub" style="margin-bottom:10px">Envie de voir la plateforme sans créer de compte ?</div>
-      <button class="btn ghost" style="width:100%" onclick="go('scr-home')">Essayer le compte de démonstration</button>
-      <div class="sub" style="margin-top:9px;font-size:10.5px">Données fictives clairement identifiées.</div>
-    </div>
-
-    <div style="text-align:center;padding-top:6px"><button class="linklike" onclick="go('scr-home',navHome)">← Retour à l'aperçu</button></div>
-  </section>
-
-  <!-- ============ MES COURS ============ -->
-  <section class="screen" id="scr-courses">
-    <div class="kicker">Bibliothèque</div>
-    <h1 class="title">Mes cours</h1>
-
-    <div class="card row" onclick="go('scr-path')" style="cursor:pointer">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
-      <div class="grow">
-        <h3 class="ct">Les fonctions affines</h3>
-        <div class="sub">Mathématiques · 1/2 chapitres terminés</div>
-        <div class="prog"><i style="width:50%"></i></div>
-      </div>
-    </div>
-
-    <div class="card row" onclick="flash2(this)" style="cursor:pointer">
-      <span class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
-      <div class="grow">
-        <h3 class="ct">La Seconde Guerre mondiale</h3>
-        <div class="sub">Histoire · 0/4 chapitres terminés</div>
-        <div class="prog"><i style="width:0%"></i></div>
-      </div>
-    </div>
-
-    <button class="btn block" style="margin-top:6px" onclick="go('scr-create')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-      Nouveau cours
-    </button>
-    <div class="foot">Aperçu — tes cours sont stockés dans ton compte (Phase 3)</div>
-  </section>
-
-  <!-- ============ CRÉER UN COURS ============ -->
-  <section class="screen" id="scr-create">
-    <div class="kicker">Étape <span id="stepnum">1</span>/2</div>
-    <h1 class="title" id="createtitle">Coller le texte du cours</h1>
-
-    <div id="create-1">
-      <div class="card">
-        <div class="textarea-mock">Colle ici le texte de ton cours…
-
-« Les fonctions affines
-
-1. Définition
-Une fonction affine est une fonction qui peut se définir
-par f(x) = ax + b…
-
-2. Représentation graphique
-La représentation d'une fonction affine est une ligne
-droite… »</div>
-        <div class="sub" style="margin-top:9px">L'analyse détecte automatiquement : chapitres, définitions, dates, chiffres et matière probable.</div>
-      </div>
-      <button class="btn block" onclick="showAnalysis()">✨ Analyser mon cours</button>
-      <div class="sub" style="text-align:center;margin-top:10px">Import PDF et photo : Phases 9-10 (avec l'IA)</div>
-    </div>
-
-    <div id="create-2" style="display:none">
-      <div class="card">
-        <div class="row" style="justify-content:space-between">
-          <h3 class="ct">Résultat — corrige avant de valider</h3>
-          <span class="pill cyan">Analyse locale</span>
-        </div>
-        <label class="f-label">Titre du cours</label>
-        <div class="field">Les fonctions affines</div>
-        <label class="f-label">Matière détectée</label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
-          <span class="pill vio">Mathématiques</span>
-          <span class="pill mut">Physique-Chimie</span>
-          <span class="pill mut">Général</span>
-        </div>
-      </div>
-
-      <div class="chcard">
-        <b style="font-size:13px">1. Définition</b>
-        <div class="sub" style="margin-top:3px">Une fonction affine est une fonction qui peut se définir par f(x) = ax + b.</div>
-        <div class="sub" style="margin-top:7px;color:var(--gold)">💡 Notion clé : « fonction affine » · Faits : 1799, 5 km</div>
-      </div>
-      <div class="chcard">
-        <b style="font-size:13px">2. Représentation graphique</b>
-        <div class="sub" style="margin-top:3px">La représentation d'une fonction affine est une ligne droite qui passe par (0,b).</div>
-      </div>
-
-      <button class="btn block" style="margin-top:12px" onclick="flash(this)">✓ Valider et créer le cours (2 chapitres)</button>
-      <button class="btn ghost block" style="margin-top:8px" onclick="showAnalysis(true)">← Modifier l'étape 1</button>
-    </div>
-    <div class="foot">Aperçu — tout reste modifiable avant validation, rien n'est inventé</div>
-  </section>
-
-  <!-- ============ NAV BASSE ============ -->
+  <!-- ============ NAV ============ -->
   <nav class="bnav">
     <button class="on" onclick="go('scr-home',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -656,7 +370,7 @@ droite… »</div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
       Parcours
     </button>
-    <button onclick="go('scr-quiz',this)">
+    <button onclick="go('scr-exohub',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
       Exercices
     </button>
@@ -664,69 +378,425 @@ droite… »</div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>
       Récompenses
     </button>
-    <button onclick="go('scr-profile',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Profil
+    <button id="nav-premium-btn" onclick="go('scr-premium',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l4-5h12l4 5M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M2 9h20M9 14h6"/></svg>
+      Premium
     </button>
   </nav>
+
+  <div class="mwrap" id="mwrap" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal-box"></div>
+  </div>
+  <div class="toast" id="toast"></div>
 </div>
 
 <script>
-  function go(id, btn){
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
-    document.getElementById(id).classList.add('on');
-    document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('on'));
-    if(btn) btn.classList.add('on');
+'use strict';
+/* ============ état global de la démo ============ */
+const S = { course: null, session: null, stats: { correct: 0, played: 0 }, wrong: [], plan: 'free', gift: { opened: false, reward: null } };
+
+/* ============ navigation ============ */
+const navHome = document.querySelector('.bnav button');
+const navPremium = document.getElementById('nav-premium-btn');
+function go(id, btn){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  if(id === 'scr-path') renderPath();
+  if(id === 'scr-exohub') renderExoHub();
+  if(id === 'scr-home') renderHome();
+  if(id === 'scr-gifts') renderGifts();
+  if(id === 'scr-profile' || id === 'scr-premium') renderPlanUI();
+}
+
+/* ============ analyse (port du moteur local de l'API) ============ */
+const SUBJECTS = { 'Mathématiques':['fonction','équation','dérivé','théorème','triangle','fraction','vecteur','probabilité','polynôme','pente','droite'], 'Histoire':['guerre','siècle','empire','révolution','roi','traité','bataille','1789','1793','régime','monarchie'], 'Physique-Chimie':['force','énergie','atome','vitesse','newton','masse','température','réaction'], 'Sciences de la vie':['cellule','adn','organisme','génét','espèce','photosynthèse'], 'Français':['verbe','phrase','roman','poésie','grammaire','récit'] };
+function guessSubject(t){ const l=t.toLowerCase(); let best='Général',bs=0; for(const [s,kws] of Object.entries(SUBJECTS)){ const sc=kws.reduce((a,k)=>a+(l.includes(k)?1:0),0); if(sc>bs){best=s;bs=sc;} } return best; }
+function looksHeading(t){ t=t.trim(); if(t.length<3||t.length>90) return false;
+  if(/^(chapitre|partie|section|leçon)\s+\d+/i.test(t)) return true;
+  if(/^\d+(\.\d+)*[.)]?\s+\S/.test(t)) return true;
+  if(/^[IVX]+[.)]\s+\S/.test(t)) return true;
+  if(t===t.toUpperCase() && /[A-ZÀ-Ÿ]{2,}/.test(t) && t.split(/\s+/).length<=8) return true;
+  const words=t.split(/\s+/);
+  if(words.length<=8 && !/[.!?;:]$/.test(t) && /^[A-ZÀ-Ÿ]/.test(t) && !/\b(est|sont|sera|était|fut|a été|peut|doit|représente)\b/i.test(t)) return true;
+  return false; }
+function shuffleA(a,seed){ const r=[...a]; let s=seed; for(let i=r.length-1;i>0;i--){ s=(s*1103515245+12345)%2147483648; const j=s%(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+const DEF_RE=/([A-ZÀ-Ÿ][\wÀ-ÿ'’\- ]{2,60}?)\s+(?:est|désigne|se définit comme|correspond à)\s+(?:un|une|le|la|l'|un ensemble de|le fait de)\s+([^.;]{10,220})/g;
+const DATE_RE=/\b(?:\d{1,2}\s+)?(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+\d{4}\b|\b1[0-9]{3}\b|\b20[0-9]{2}\b/gi;
+
+function analyze(text){
+  text=text.replace(/\r\n?/g,'\n').trim();
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+  const heads=lines.map((l,i)=>looksHeading(l)?i:-1).filter(i=>i>=0&&i<lines.length-1);
+  let title=lines[0]||'Cours sans titre';
+  if(heads.length&&heads[0]===0) heads.shift();
+  let chapters=[];
+  if(heads.length>=2){
+    const pre=lines.slice(1,heads[0]).join('\n').trim();
+    if(pre.length>=30) chapters.push({title:'Introduction',content:pre});
+    heads.forEach((st,k)=>{ const end=k+1<heads.length?heads[k+1]:lines.length;
+      const content=lines.slice(st+1,end).join('\n').trim(); if(content.length<20) return;
+      chapters.push({title:lines[st].slice(0,80),content});
+    });
+  } else {
+    const paras=text.split(/\n{2,}/).map(p=>p.trim()).filter(p=>p.length>30);
+    const blocks=paras.length>=2?paras:[text];
+    const per=Math.max(1,Math.ceil(blocks.length/Math.min(5,blocks.length)));
+    for(let i=0;i<blocks.length;i+=per) chapters.push({title:`Partie ${chapters.length+1}`,content:blocks.slice(i,i+per).join('\n\n')});
   }
-  function answer(el, ok){
-    const opts = document.querySelectorAll('#opts .opt');
-    opts.forEach(o => o.style.pointerEvents = 'none');
-    el.classList.add(ok ? 'good' : 'bad');
-    if(!ok){ opts.forEach(o => { if(o.textContent.includes('ligne droite')) o.classList.add('good'); }); }
-    document.getElementById('explain').classList.add('on');
+  if(!chapters.length) chapters.push({title:'Contenu complet',content:text});
+  const hydrate=ch=>{
+    ch.concepts=[]; for(const m of ch.content.matchAll(DEF_RE)) ch.concepts.push({term:m[1].trim(),definition:m[2].trim()+'.'});
+    const seen=new Set(); ch.concepts=ch.concepts.filter(c=>{const k=c.term.toLowerCase(); if(seen.has(k))return false; seen.add(k); return true;}).slice(0,6);
+    ch.facts=[...new Set((ch.content.match(DATE_RE)||[]).map(f=>f.trim()))].slice(0,6);
+  };
+  chapters.forEach(hydrate);
+  const merged=[];
+  chapters.forEach(ch=>{
+    if(merged.length && ch.concepts.length===0 && ch.facts.length===0 && merged.length+ (chapters.length-merged.length) > 1){
+      merged[merged.length-1].content += '\n\n' + ch.content;
+      if(!merged[merged.length-1].title.includes('(suite)')) merged[merged.length-1].title += ' (suite)';
+    } else merged.push(ch);
+  });
+  merged.forEach(hydrate);
+  chapters=merged;
+  return { title:title.replace(/^#+\s*/,'').slice(0,80), subject:guessSubject(text), chapters:chapters.slice(0,8) };
+}
+
+/* ============ générateur d'exercices (port) ============ */
+function generate(ch){
+  const ex=[]; let o=0; const add=e=>ex.push({...e,order:o++});
+  const cs=ch.concepts;
+  cs.slice(0,6).forEach(c=>add({type:'flashcard',prompt:c.term,options:[c.definition],answer:c.definition,explanation:c.definition,skill:c.term}));
+  cs.forEach((c,i)=>{ const dis=shuffleA(cs.filter(x=>x.term!==c.term).map(x=>x.definition),i+1).slice(0,2);
+    dis.push('un phénomène sans rapport avec cette notion');
+    const opts=shuffleA([c.definition,...dis],i+7);
+    add({type:'qcm',prompt:`Que signifie « ${c.term} » ?`,options:opts,answer:String(opts.indexOf(c.definition)),explanation:`« ${c.term} » : ${c.definition}`,skill:c.term}); });
+  if(cs.length>=2) cs.slice(0,4).forEach((c,i)=>{ const w=cs[(i+1)%cs.length]; const ok=i%2===0;
+    add({type:'vrai_faux',prompt:`« ${c.term} » signifie : ${ok?c.definition:w.definition}`,options:['Vrai','Faux'],answer:ok?'Vrai':'Faux',
+      explanation:ok?`Exact : ${c.definition}`:`Faux. ${c.definition} — la définition proposée était celle de « ${w.term} ».`,skill:c.term}); });
+  const sents=ch.content.split(/(?<=[.!?])\s+/).filter(s=>s.length>25);
+  cs.forEach(c=>{ const s=sents.find(s=>s.toLowerCase().includes(c.term.toLowerCase())); if(!s) return;
+    const g=s.replace(new RegExp(c.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'______'); if(g===s) return;
+    add({type:'gap',prompt:g,options:[],answer:c.term.toLowerCase(),explanation:`La notion manquante était « ${c.term} » : ${c.definition}`,skill:c.term}); });
+  cs.slice(0,4).forEach(c=>add({type:'short',prompt:`Quelle notion correspond à : ${c.definition}`,options:[],answer:c.term,explanation:`Il s'agissait de « ${c.term} » : ${c.definition}`,skill:c.term}));
+  const pairs=cs.slice(0,4);
+  if(pairs.length>=2){ const defs=shuffleA(pairs.map(p=>p.definition),11);
+    add({type:'association',prompt:'Relie chaque notion à sa définition (clique la notion, puis sa définition).',
+      options:[JSON.stringify({terms:pairs.map(p=>p.term),definitions:defs})],
+      answer:JSON.stringify(Object.fromEntries(pairs.map((p,i)=>[String(i),p.definition]))),
+      explanation:pairs.map(p=>`• ${p.term} → ${p.definition}`).join('<br>'),skill:pairs.map(p=>p.term).join(', ')}); }
+  const dates=ch.facts.filter(f=>/\d{3,4}/.test(f)).slice(0,5);
+  if(dates.length>=3){ const sorted=[...dates].sort((a,b)=>(a.match(/\d{3,4}/)||[0])[0]-(b.match(/\d{3,4}/)||[0])[0]);
+    add({type:'ordre',prompt:'Remets ces dates dans l\'ordre chronologique (du plus ancien au plus récent).',
+      options:shuffleA(dates,23),answer:JSON.stringify(sorted),explanation:`Ordre chronologique : ${sorted.join(' → ')}`,skill:'Chronologie'}); }
+  if(!ex.length){
+    const STOP=new Set(['dans','avec','pour','cette','être','avoir','elles','nous','vous','comme','mais','donc','alors','aussi','très','leur','dont','chez','entre','vers','depuis','pendant','après','avant','aujourd','toujours','souvent','encore','même','aussitôt']);
+    const fallback=ch.content.split(/(?<=[.!?])\s+/).filter(s=>s.length>=40).slice(0,4);
+    fallback.forEach((s,i)=>{
+      const words=s.split(/\s+/).map(w=>w.replace(/[^\wÀ-ÿ'-]/g,'')).filter(w=>w.length>5&&!STOP.has(w.toLowerCase()));
+      if(!words.length) return;
+      const key=words.sort((a,b)=>b.length-a.length)[0];
+      const re=new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+      if(!re.test(s)) return;
+      add({type:'gap',prompt:s.replace(re,'______'),options:[],answer:key.toLowerCase(),
+        explanation:`Le mot manquant était « ${key} » (extrait du cours).`,skill:'Rappel du cours'});
+    });
   }
-  function nextQ(){
-    document.getElementById('explain').classList.remove('on');
-    document.querySelectorAll('#opts .opt').forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });
+  return ex.slice(0,24);
+}
+const TYPE_LABEL={flashcard:'Flashcards — rappel actif',qcm:'QCM',vrai_faux:'Vrai ou faux',gap:'Texte à trous',short:'Réponse courte',association:'Association de notions',ordre:'Remise en ordre'};
+const STEP_N={flashcard:1,qcm:2,vrai_faux:3,gap:4,short:5,association:6,ordre:7};
+
+/* ============ écran CRÉER (fonctionnel) ============ */
+function renderCreate(){
+  const b=document.getElementById('create-body');
+  b.innerHTML=`
+    <div class="card">
+      <textarea class="textarea" id="paste" placeholder="Colle ici le texte de ton cours…
+
+Exemple :
+Les fonctions affines
+
+1. Définition
+Une fonction affine est une fonction qui s'écrit f(x) = ax + b…
+
+2. Représentation
+La représentation d'une fonction affine est une droite…"></textarea>
+      <div class="sub" style="margin-top:8px" id="paste-count">0 caractères (minimum 60)</div>
+    </div>
+    <button class="btn block" id="btn-analyze" disabled>✨ Analyser et générer le parcours</button>
+    <div class="sub" style="text-align:center;margin-top:10px">Détection : chapitres, définitions, dates, matière probable</div>`;
+  const ta=document.getElementById('paste'), btn=document.getElementById('btn-analyze');
+  ta.addEventListener('input',()=>{ document.getElementById('paste-count').textContent=`${ta.value.trim().length} caractères (minimum 60)`; btn.disabled=ta.value.trim().length<60; });
+  btn.addEventListener('click',()=>{
+    S.course=analyze(ta.value);
+    S.course.chapters.forEach(ch=>ch.exercises=generate(ch));
+    go('scr-path');
+  });
+}
+
+/* ============ écran PARCOURS (dynamique) ============ */
+function renderPath(){
+  const body=document.getElementById('path-body'), k=document.getElementById('path-kicker'), t=document.getElementById('path-title');
+  if(!S.course){ body.innerHTML=`<div class="bigempty"><div class="em">🧭</div>
+      <h3 class="ct" style="margin-bottom:8px">Aucun parcours pour l'instant</h3>
+      <p class="sub" style="max-width:280px;margin:0 auto 14px">Colle le texte de ton cours : ASCEND crée un parcours avec 7 formats d'exercices.</p>
+      <button class="btn" onclick="go('scr-create')">✨ Coller mon cours</button></div>`;
+    t.textContent='Aucun parcours'; k.textContent='Mes parcours'; return; }
+  const c=S.course;
+  const doneCh=c.chapters.filter(ch=>ch.done).length;
+  t.textContent=c.title; k.textContent=`${c.subject} · ${doneCh}/${c.chapters.length} chapitres`;
+  const next=c.chapters.find(ch=>!ch.done);
+  body.innerHTML=(next?`<div class="card" style="border-color:rgba(139,92,246,.4)">
+      <div class="pill vio" style="margin-bottom:7px">Reprendre</div>
+      <h3 class="ct">${esc(next.title)}</h3>
+      <div class="sub" style="margin-top:3px">${next.exercises.length} activités t'attendent</div>
+      <button class="btn block" style="margin-top:11px" onclick="startChapter(${c.chapters.indexOf(next)})">▶ Continuer</button>
+    </div>`:'')+
+    c.chapters.map((ch,i)=>`<div class="node ${ch.done?'done':''} ${(!ch.done&&next===ch)?'now':''}">
+      <div class="dot">${ch.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':i+1}</div>
+      <div class="box">
+        <h3 class="ct">${esc(ch.title)}</h3>
+        <div class="sub" style="margin-top:2px">${ch.concepts.length} notion${ch.concepts.length>1?'s':''} · ${ch.exercises.length} activités</div>
+        <div class="chips">
+          <button class="chbtn" onclick="readChapter(${i})">📖 Comprendre</button>
+          <button class="chbtn vio" onclick="startChapter(${i})">🎯 Parcours (${ch.exercises.length})</button>
+        </div>
+      </div></div>`).join('');
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function readChapter(i){
+  const ch=S.course.chapters[i];
+  document.getElementById('path-body').innerHTML=`
+    <button class="linklike" onclick="renderPath()">← Retour au parcours</button>
+    <div class="card" style="margin-top:10px"><h3 class="ct" style="font-size:15px">${esc(ch.title)}</h3></div>
+    <div class="card">${ch.content.split(/\n+/).filter(Boolean).map(p=>`<p class="sub" style="margin-bottom:9px;color:#dbe2ee">${esc(p)}</p>`).join('')}</div>
+    <button class="btn block" onclick="startChapter(${i})">🎯 Lancer le parcours (${ch.exercises.length} activités)</button>`;
+}
+
+/* ============ PLAYER (7 formats, jouables) ============ */
+let P=null;
+function startChapter(i){
+  const ch=S.course.chapters[i];
+  P={ch, list:ch.exercises, idx:0, score:{ok:0,total:0}, sel:null, typed:'', revealed:false, result:null, pairs:{}, activeTerm:null, order:[]};
+  renderPlay();
+  go('scr-play');
+}
+function renderPlay(){
+  const ch=P.ch, ex=P.list[P.idx];
+  document.getElementById('pl-kicker').textContent=`${ch.title} · ${P.idx+1}/${P.list.length}`;
+  document.getElementById('pl-title').textContent=TYPE_LABEL[ex.type]||ex.type;
+  const step=STEP_N[ex.type];
+  const steps=[1,2,3,4,5,6,7].map(n=>`<i class="${n<step?'done':n===step?'on':''}"></i>`).join('');
+  let body=`<div class="steps">${steps}</div><div class="card">
+    <div class="chips" style="margin:0 0 9px"><span class="pill vio">${esc(ex.skill)}</span></div>
+    ${ex.type==='flashcard'
+      ?(P.revealed
+        ?`<p style="font-size:20px;font-weight:800;margin-bottom:12px">${esc(ex.prompt)}</p>
+           <div style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.4);border-radius:12px;padding:13px;font-size:13px;line-height:1.55">${esc(ex.answer)}</div>`
+        :`<p style="font-size:20px;font-weight:800;margin-bottom:12px">${esc(ex.prompt)}</p><p class="sub">Rappelle-toi la définition, puis révèle-la.</p>`)
+      :`<p style="font-size:14.5px;font-weight:700;line-height:1.55">${esc(ex.prompt)}</p>`}
+  </div>`;
+
+  if(ex.type==='flashcard'){
+    if(!P.revealed) body+=`<button class="btn block" onclick="P.revealed=true;renderPlay()">👁 Voir la définition</button>`;
+    else if(!P.result) body+=`<div style="display:flex;gap:8px">
+      <button class="btn block mint" onclick="submitP('sais')">Je savais ✓</button>
+      <button class="btn block gold" onclick="submitP('revoir')">À revoir</button></div>`;
+  } else if(ex.type==='qcm'||ex.type==='vrai_faux'){
+    body+=ex.options.map((o,i)=>{
+      let cls='';
+      if(P.result){ if(P.sel===String(i)) cls=P.result.correct?'good':'bad'; }
+      else if(P.sel===String(i)) cls='sel';
+      return `<button class="opt ${cls}" ${P.result?'disabled':''} onclick="P.sel='${i}';renderPlay()">
+        <span class="key">${ex.type==='vrai_faux'?(i===0?'✓':'✗'):String.fromCharCode(65+i)}</span>${esc(o)}</button>`;
+    }).join('');
+  } else if(ex.type==='gap'||ex.type==='short'){
+    body+=`<input class="tin" id="tin" ${P.result?'disabled':''} placeholder="${ex.type==='gap'?'Tape le mot manquant…':'Tape le nom de la notion…'}" value="${esc(P.typed)}">`;
+  } else if(ex.type==='association'){
+    const a=JSON.parse(ex.options[0]);
+    body+=`<div class="assoc"><div>`+a.terms.map((t,i)=>{
+      const used=P.pairs[t]!==undefined;
+      return `<button class="${used?'used':P.activeTerm===t?'sel':''}" ${used||P.result?'disabled':''} onclick="P.activeTerm='${esc(t).replace(/'/g,"\\'")}';renderPlay()">${used?'🔗 ':''}${esc(t)}</button>`;
+    }).join('')+`</div><div>`+a.definitions.map((d,i)=>{
+      const used=Object.values(P.pairs).includes(d);
+      return `<button class="${used?'used':''}" ${used||!P.activeTerm||P.result?'disabled':''} onclick="pairDef(${i})">${esc(d.length>80?d.slice(0,80)+'…':d)}</button>`;
+    }).join('')+`</div></div>`;
+  } else if(ex.type==='ordre'){
+    if(!P.order.length) P.order=[...ex.options];
+    body+=P.order.map((it,i)=>`<div class="orditem"><span class="idx">${i+1}</span><span>${esc(it)}</span>
+      <button ${i===0||P.result?'disabled':''} onclick="moveO(${i},-1)">▲</button>
+      <button ${i===P.order.length-1||P.result?'disabled':''} onclick="moveO(${i},1)">▼</button></div>`).join('');
   }
-  function openChest(el){
-    el.classList.add('owned');
-    el.classList.remove('gift:active');
-    el.querySelector('.em svg').innerHTML = '<path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z" stroke-width="1.8"/>';
-    el.querySelector('b').textContent = 'Avatar Nébuleuse !';
-    el.querySelector('span').textContent = 'Obtenu · ajoute-le à ta collection';
-    el.style.borderColor = 'rgba(52,211,153,.5)';
-    el.style.animation = 'slidein .5s cubic-bezier(.34,1.4,.64,1)';
+
+  if(P.result){
+    body+=`<div class="explain ${P.result.ok?'':'bad'}">
+      <b class="${P.result.ok?'ok':'ko'}">${P.result.ok?'Correct !':'Pas tout à fait'}</b><br>${P.result.explanation}</div>`;
+    body+=`<button class="btn block" onclick="nextP()">${P.idx+1>=P.list.length?'Voir mon bilan →':'Activité suivante →'}</button>`;
+  } else if(ex.type!=='flashcard'||P.revealed){
+    const can = (ex.type==='qcm'||ex.type==='vrai_faux') ? P.sel!==null
+      : (ex.type==='gap'||ex.type==='short') ? P.typed.trim().length>0
+      : ex.type==='association' ? Object.keys(P.pairs).length===JSON.parse(ex.options[0]).terms.length
+      : ex.type==='ordre' ? true : false;
+    const label = ex.type==='association'?'Valider mes associations':ex.type==='ordre'?'Valider mon ordre':'Vérifier ma réponse';
+    body+=`<button class="btn block" id="btn-check" ${can?'':'disabled'} onclick="submitP()">⚡ ${label}</button>`;
   }
-  function pick(btn){
-    btn.parentElement.querySelectorAll('.opt-sel').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
+  document.getElementById('pl-body').innerHTML=body;
+  const tin=document.getElementById('tin');
+  if(tin){ tin.addEventListener('input',e=>{P.typed=e.target.value; const bc=document.getElementById('btn-check'); if(bc) bc.disabled=!P.typed.trim();}); tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&P.typed.trim())submitP();}); tin.focus(); }
+}
+function pairDef(di){
+  const a=JSON.parse(P.list[P.idx].options[0]);
+  P.pairs[P.activeTerm]=a.definitions[di]; P.activeTerm=null; renderPlay();
+}
+function moveO(i,d){ const arr=[...P.order]; [arr[i],arr[i+d]]=[arr[i+d],arr[i]]; P.order=arr; renderPlay(); }
+function submitP(force){
+  const ex=P.list[P.idx];
+  let answer = force || (ex.type==='association'?JSON.stringify(P.pairs):ex.type==='ordre'?JSON.stringify(P.order):ex.type==='gap'||ex.type==='short'?P.typed.trim():P.sel);
+  if(!answer) return;
+  let ok;
+  if(ex.type==='flashcard') ok=answer==='sais';
+  else if(ex.type==='qcm'||ex.type==='vrai_faux') ok=answer===ex.answer;
+  else if(ex.type==='gap'||ex.type==='short'){ const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+    const a=n(answer),e=n(ex.answer); ok=a===e||(e.length>5&&a.includes(e)); }
+  else if(ex.type==='association'){ try{ const s=JSON.parse(answer),w=JSON.parse(ex.answer); ok=Object.keys(w).every(k=>s[k]===w[k]); }catch{ ok=false; } }
+  else if(ex.type==='ordre'){ try{ const s=JSON.parse(answer),w=JSON.parse(ex.answer);
+    const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    ok=s.length===w.length&&s.every((x,i)=>n(x)===n(w[i])); }catch{ ok=false; } }
+  P.result={ok,explanation:ex.explanation};
+  P.score.total++; if(ok) P.score.ok++;
+  S.stats.played++; if(ok) S.stats.correct++;
+  if(!ok) S.wrong.push(ex.skill);
+  updateStats();
+  renderPlay();
+}
+function nextP(){
+  if(P.idx+1>=P.list.length){
+    const pct=P.score.total?Math.round(P.score.ok/P.score.total*100):0;
+    if(pct>=70) P.ch.done=true;
+    const skills=[...new Set(S.wrong)];
+    document.getElementById('pl-kicker').textContent=P.ch.title+' · Bilan';
+    document.getElementById('pl-title').textContent=pct>=70?'Parcours maîtrisé ! 🎉':'Bilan';
+    document.getElementById('pl-body').innerHTML=`
+      <div class="card" style="text-align:center;border-color:rgba(139,92,246,.4)">
+        <p style="font-size:42px;font-weight:800">${pct} %</p>
+        <p class="sub" style="margin-top:4px">${P.score.ok}/${P.score.total} activités réussies</p>
+        <div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div>
+      </div>
+      ${skills.length?`<div class="card"><h3 class="ct" style="margin-bottom:8px">À retravailler</h3>
+        <div class="chips">${skills.map(s=>`<span class="pill gold">${esc(s)}</span>`).join('')}</div></div>`
+        :`<div class="card sub">Aucune erreur : parcours maîtrisé, bravo !</div>`}
+      <button class="btn ghost block" onclick="startChapter(${S.course.chapters.indexOf(P.ch)})">↻ Refaire le parcours</button>
+      <button class="btn block" style="margin-top:8px" onclick="renderPath();go('scr-path')">← Retour au parcours</button>`;
+    return;
   }
-  function tab(btn, id){
-    btn.parentElement.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    document.getElementById('f-login').style.display = id === 'f-login' ? '' : 'none';
-    document.getElementById('f-register').style.display = id === 'f-register' ? '' : 'none';
+  P.idx++; P.sel=null; P.typed=''; P.revealed=false; P.result=null; P.pairs={}; P.activeTerm=null; P.order=[];
+  renderPlay();
+}
+
+/* ============ hub exercices + accueil ============ */
+function renderExoHub(){
+  const b=document.getElementById('exohub-body');
+  const wrongs=[...new Set(S.wrong)].slice(0,8);
+  let html=wrongs.length?`<div class="kicker" style="margin-bottom:9px">⚠️ À retravailler</div>
+    <div class="card"><div class="chips" style="margin:0">${wrongs.map(s=>`<span class="pill gold">${esc(s)}</span>`).join('')}</div></div>`:'';
+  if(!S.course){
+    html+=`<div class="bigempty"><div class="em">✏️</div><h3 class="ct" style="margin-bottom:8px">Pas encore d'exercices</h3>
+      <p class="sub" style="margin-bottom:14px">Les exercices sont générés depuis TON cours collé.</p>
+      <button class="btn" onclick="go('scr-create')">✨ Coller mon cours</button></div>`;
+  } else {
+    html+=`<div class="kicker" style="margin:14px 0 9px">S'entraîner par chapitre</div>`+S.course.chapters.map((ch,i)=>
+      `<div class="card row" style="cursor:pointer" onclick="startChapter(${i})">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+        <div class="grow"><h3 class="ct">${esc(ch.title)}</h3><div class="sub">${ch.exercises.length} activités · ${TYPE_N(ch.exercises)}</div></div></div>`).join('');
   }
-  function flash(btn){
-    const t = btn.textContent;
-    btn.textContent = 'Enregistré ✓';
-    setTimeout(() => btn.textContent = t, 1200);
+  b.innerHTML=html;
+}
+function TYPE_N(list){ const t=[...new Set(list.map(e=>e.type))]; return t.length+' formats'; }
+function renderHome(){
+  const r=document.getElementById('home-resume');
+  r.innerHTML=S.course?`<div class="card row" style="cursor:pointer" onclick="go('scr-path')">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+      <div class="grow"><h3 class="ct">${esc(S.course.title)}</h3>
+      <div class="sub">${S.course.subject} · ${S.course.chapters.reduce((a,c)=>a+c.exercises.length,0)} activités générées</div></div></div>`
+    :`<div class="card flat sub">Aucun cours pour l'instant — colle ton texte pour générer ton premier parcours.</div>`;
+  updateStats();
+}
+function updateStats(){
+  document.getElementById('st-correct').textContent=S.stats.correct;
+  document.getElementById('st-played').textContent=S.stats.played;
+  document.getElementById('xp').textContent=S.stats.correct*5;
+  document.getElementById('lvl-xp').textContent=S.stats.correct*5;
+  document.getElementById('lvl-bar').style.width=Math.min(100,S.stats.correct*10)+'%';
+}
+
+/* ============ modal + toast ============ */
+function showModal(title,html,actions){
+  document.getElementById('modal-box').innerHTML=`<h3>${title}</h3><div class="mtxt">${html}</div>
+    <div style="display:flex;gap:8px">${(actions||[{label:'Fermer',ghost:true}]).map((a,i)=>
+      `<button class="btn block ${a.ghost?'ghost':''}" style="${i>0?'margin-left:8px':''}" onclick="closeModal();${a.onclick||''}">${a.label}</button>`).join('')}</div>`;
+  document.getElementById('mwrap').classList.add('on');
+}
+function closeModal(){ document.getElementById('mwrap').classList.remove('on'); }
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400);
+}
+function showAvatarModal(){
+  showModal('Personnalisation','Change ton avatar, ton thème et tes accessoires dans la Phase 6 (boutique et collection).',[{label:'Compris',ghost:true}]);
+}
+
+/* ============ abonnements ============ */
+const PLAN_LABEL={free:'Formule actuelle',premium:'✓ Formule active (démo)'};
+const PLAN_DESC={free:"Formule Gratuit — 1 cours actif, 7 formats d'exercices, progression locale.",
+  premium:'Formule Premium (démo) — cours illimités, analyse IA complète, révisions espacées, stats avancées.'};
+function choosePlan(p){
+  if(p===S.plan){ toast('Tu es déjà sur cette formule'); return; }
+  if(p==='free'){
+    S.plan='free'; renderPlanUI(); toast('Formule Gratuit activée');
+  } else {
+    showModal('Passer Premium — simulation','Dans l\'aperçu, aucun paiement n\'est effectué. Dans l\'application réelle, cette étape ouvrirait le paiement sécurisé (App Store / Stripe), puis activerait la formule immédiatement.',
+      [{label:'Annuler',ghost:true},{label:'Activer en démo',onclick:'activatePremium()'}]);
   }
-  function flash2(el){
-    el.style.borderColor = 'rgba(139,92,246,.5)';
-    setTimeout(() => el.style.borderColor = '', 900);
-  }
-  function showAnalysis(back){
-    const one = document.getElementById('create-1');
-    const two = document.getElementById('create-2');
-    const on = back === true;
-    one.style.display = on ? '' : 'none';
-    two.style.display = on ? 'none' : '';
-    document.getElementById('stepnum').textContent = on ? '1' : '2';
-    document.getElementById('createtitle').textContent = on ? 'Coller le texte du cours' : "Résultat de l'analyse — corrige avant de valider";
-  }
-  const navHome = document.querySelector('.bnav button');
+}
+function activatePremium(){ S.plan='premium'; renderPlanUI(); toast('Premium activé (démo) — bienvenue ! 🎉'); }
+function renderPlanUI(){
+  const pill=document.getElementById('plan-pill'), desc=document.getElementById('plan-desc');
+  if(pill){ pill.textContent=S.plan==='premium'?'Premium · démo':'Formule Gratuit'; pill.className='pill '+(S.plan==='premium'?'gold':'mut'); }
+  if(desc) desc.textContent=PLAN_DESC[S.plan];
+  const bf=document.getElementById('btn-free'), bp=document.getElementById('btn-premium');
+  if(bf){ bf.textContent=S.plan==='free'?'Formule actuelle':'Choisir Gratuit'; bf.disabled=S.plan==='free'; }
+  if(bp){ bp.innerHTML=S.plan==='premium'?'✓ Premium actif (démo)':'Passer Premium — 7,99 €/mois'; bp.disabled=false; }
+  document.getElementById('top-sub').textContent=S.plan==='premium'?'v2.5 · premium démo':'v2.5 · démo';
+}
+
+/* ============ récompenses ============ */
+function anyChapterDone(){ return !!(S.course&&S.course.chapters.some(ch=>ch.done)); }
+function openChest(){
+  if(S.gift.opened){ showModal('Coffre déjà ouvert','Ton cadeau <b>'+S.gift.reward+'</b> est dans ta collection ci-dessous. Les prochains coffres arriveront avec les chapitres suivants (Phase 6).',[{label:'Compris',ghost:true}]); return; }
+  if(!anyChapterDone()){ toast('Termine d\'abord un chapitre avec 70 % ou plus'); return; }
+  S.gift.opened=true; S.gift.reward='Cadre de profil « Aurore »';
+  showModal('🎁 Coffre ouvert !',`<div class="gift-open"><div class="gem">🏆</div><p style="font-weight:800;font-size:15px;margin-top:8px">${S.gift.reward}</p><p class="sub" style="margin-top:4px">Obtenu en terminant ton premier chapitre</p></div>`,[{label:'Ajouter à ma collection',onclick:'renderGifts();toast(\'Ajouté à ta collection ✨\')'}]);
+  renderGifts();
+}
+function renderGifts(){
+  const c=document.getElementById('gift-collection'); if(!c) return;
+  const sub=document.getElementById('chest-sub');
+  if(sub) sub.textContent=S.gift.opened?'Coffre ouvert — '+S.gift.reward+' obtenue':(anyChapterDone()?'Condition remplie — clique pour ouvrir !':'Termine un chapitre (≥ 70 %) pour l\'ouvrir — clique pour vérifier');
+  const done=anyChapterDone();
+  const card=document.getElementById('chest-card');
+  if(card) card.style.borderColor=done&&!S.gift.opened?'rgba(245,158,11,.55)':'';
+  c.innerHTML=S.gift.opened?`<div class="kicker" style="margin:14px 0 9px">Ma collection</div>
+    <div class="card flat row"><span class="ico gold" style="border-color:rgba(245,158,11,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3 12h18"/></svg></span>
+    <div class="grow"><h3 class="ct">${S.gift.reward}</h3><div class="sub">Équiper (Phase 6)</div></div><span class="pill gold">Obtenu</span></div>`
+    :`<div class="sub" style="text-align:center;margin-top:12px">Termine un chapitre pour ouvrir ton premier coffre.</div>`;
+}
+
+/* init */
+P=null; renderCreate(); renderHome(); renderGifts(); renderPlanUI();
 </script>
 </body>
 </html>

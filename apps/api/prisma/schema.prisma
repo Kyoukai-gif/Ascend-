@@ -23,6 +23,7 @@ model User {
   sessions     Session[]
   subjects     Subject[]
   courses      Course[]
+  attempts     ExerciseAttempt[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -96,6 +97,40 @@ model Chapter {
   completedAt DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+  exercises   Exercise[]
 
   @@index([courseId])
+}
+
+model Exercise {
+  id          String    @id @default(cuid())
+  chapterId   String
+  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  order       Int
+  type        String
+  prompt      String
+  options     String    @default("[]")
+  answer      String
+  explanation String    @default("")
+  difficulty  Int       @default(1)
+  skill       String    @default("")
+  attempts    ExerciseAttempt[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([chapterId])
+}
+
+model ExerciseAttempt {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  correct    Boolean
+  answer     String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([exerciseId])
 }
