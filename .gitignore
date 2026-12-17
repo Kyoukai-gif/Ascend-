@@ -9,3 +9,5 @@ coverage/
 .env.*.local
 .vite/
 tsconfig.tsbuildinfo
+*.db
+*.db-journal

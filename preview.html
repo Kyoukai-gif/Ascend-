@@ -166,6 +166,23 @@
   .hm{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.06)}
   .hm.l1{background:rgba(139,92,246,.3)}.hm.l2{background:rgba(139,92,246,.55)}.hm.l3{background:#8B5CF6}
 
+  /* ---------- profil & paramètres ---------- */
+  .opt-sel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 8px;
+    font-family:inherit;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;transition:all .15s}
+  .opt-sel.on{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.14);color:var(--vio-soft)}
+  .switch{width:44px;height:26px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);
+    position:relative;cursor:pointer;flex-shrink:0;transition:background .15s}
+  .switch span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:all .18s}
+  .switch.on{background:var(--vio);border-color:transparent}
+  .switch.on span{left:21px;background:#fff}
+  .tabbtn{background:none;border:none;font-family:inherit;padding:9px 6px;border-radius:8px;font-size:12.5px;
+    font-weight:700;color:var(--mut);cursor:pointer;transition:all .15s}
+  .tabbtn.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .f-label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:11px 0 5px}
+  .field{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:600}
+  .linklike{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--vio-soft);cursor:pointer}
+  .avatar.lg{width:52px;height:52px;font-size:19px}
+
   /* ---------- nav basse ---------- */
   .bnav{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;
     padding:8px 10px 22px;background:rgba(13,18,36,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
@@ -182,8 +199,8 @@
 <body>
 
 <div class="banner">
-  <b>ASCEND — Aperçu de démonstration</b> · Données fictives.
-  Dans l'application réelle, toutes les valeurs sont calculées à partir de tes données.
+  <b>ASCEND — Aperçu de démonstration</b> · Phase 2 incluse : connexion, profil et paramètres.
+  Toutes les valeurs sont fictives ; l'application réelle calcule tout à partir de tes données.
 </div>
 
 <div class="phone">
@@ -197,7 +214,7 @@
     <div class="topinfo">
       <span class="tchip xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span class="num">1 240</span></span>
       <span class="tchip st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="num">7</span></span>
-      <span class="avatar">L</span>
+      <span class="avatar" onclick="go('scr-profile')" style="cursor:pointer" title="Voir le profil">L</span>
     </div>
   </div>
 
@@ -411,6 +428,133 @@
     <div class="foot">Aperçu — récompenses obtenues par la progression uniquement, jamais à l'achat</div>
   </section>
 
+  <!-- ============ PROFIL ============ -->
+  <section class="screen" id="scr-profile">
+    <div class="kicker">Ton espace</div>
+    <h1 class="title">Profil</h1>
+
+    <div class="card">
+      <div class="row">
+        <span class="avatar" style="width:56px;height:56px;font-size:20px;border-radius:50%">L</span>
+        <div class="grow">
+          <h3 class="ct" style="font-size:16px">Léa</h3>
+          <div class="sub">lea@exemple.fr</div>
+          <div class="meta" style="display:flex;gap:6px;margin-top:7px">
+            <span class="pill vio">Niveau 1 · Débutant</span>
+            <span class="pill gold">Compte démo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="ct" style="margin-bottom:3px">Identité</h3>
+      <div class="sub" style="margin-bottom:11px">Ton prénom, utilisé partout dans l'application.</div>
+      <label class="sub" style="display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Prénom</label>
+      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:600">Léa</div>
+      <button class="btn" style="margin-top:11px;padding:10px 16px;font-size:12px" onclick="flash(this)">Enregistrer</button>
+    </div>
+
+    <div class="section-h"><h2>Statistiques</h2></div>
+    <div class="stats">
+      <div class="stat"><span class="lbl">XP total</span><b class="num">0</b><small style="color:var(--mut)">Phase 5</small></div>
+      <div class="stat"><span class="lbl">Leçons</span><b class="num">0</b><small style="color:var(--mut)">Phase 4</small></div>
+      <div class="stat"><span class="lbl">Badges</span><b class="num">0</b><small style="color:var(--mut)">Phase 6</small></div>
+      <div class="stat"><span class="lbl">Réussite</span><b>—</b><small style="color:var(--mut)">Phase 7</small></div>
+    </div>
+
+    <div class="card flat" style="margin-top:14px">
+      <div class="sub" style="line-height:1.6">🔒 Ton mot de passe est stocké sous forme de hash cryptographique, tes sessions utilisent des cookies httpOnly, et tes données restent privées.</div>
+    </div>
+
+    <button class="btn ghost" style="width:100%;margin-top:4px" onclick="go('scr-login')">Se déconnecter</button>
+    <div class="foot">Aperçu — données de démonstration</div>
+  </section>
+
+  <!-- ============ PARAMÈTRES ============ -->
+  <section class="screen" id="scr-settings">
+    <div class="kicker">Préférences</div>
+    <h1 class="title">Paramètres</h1>
+
+    <div class="card">
+      <h3 class="ct" style="margin-bottom:3px">Objectif quotidien</h3>
+      <div class="sub" style="margin-bottom:11px">XP visés chaque jour pour valider ta série.</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px" id="goals">
+        <button class="opt-sel" onclick="pick(this)">20 XP</button>
+        <button class="opt-sel on" onclick="pick(this)">50 XP</button>
+        <button class="opt-sel" onclick="pick(this)">100 XP</button>
+        <button class="opt-sel" onclick="pick(this)">200 XP</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="ct" style="margin-bottom:11px">Apparence</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="themes">
+        <button class="opt-sel on" onclick="pick(this)">Sombre</button>
+        <button class="opt-sel" onclick="pick(this)">Clair</button>
+      </div>
+    </div>
+
+    <div class="card row">
+      <div class="grow">
+        <h3 class="ct">Rappel hebdomadaire</h3>
+        <div class="sub">Un récapitulatif chaque lundi.</div>
+      </div>
+      <button class="switch on" onclick="this.classList.toggle('on')"><span></span></button>
+    </div>
+
+    <div class="card">
+      <h3 class="ct" style="margin-bottom:3px">Session</h3>
+      <div class="sub" style="margin-bottom:11px">Connectée avec le compte de démonstration.</div>
+      <button class="btn ghost" style="padding:9px 14px;font-size:12px" onclick="go('scr-login')">Se déconnecter</button>
+    </div>
+    <div class="foot">Aperçu — préférences persistées dans ton compte</div>
+  </section>
+
+  <!-- ============ CONNEXION ============ -->
+  <section class="screen" id="scr-login">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 22px;text-align:center">
+      <span class="logo-badge" style="width:46px;height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
+      <div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-.02em">ASCEND</div>
+        <div class="sub">Apprendre autrement, progresser chaque jour.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border-radius:10px;padding:4px;margin-bottom:14px">
+        <button class="tabbtn on" onclick="tab(this,'f-login')">Se connecter</button>
+        <button class="tabbtn" onclick="tab(this,'f-register')">Créer un compte</button>
+      </div>
+
+      <div id="f-login">
+        <label class="f-label">Adresse e-mail</label>
+        <div class="field">lea@exemple.fr</div>
+        <label class="f-label">Mot de passe</label>
+        <div class="field">••••••••••</div>
+        <button class="btn" style="width:100%;margin-top:15px" onclick="flash(this)">Se connecter</button>
+      </div>
+
+      <div id="f-register" style="display:none">
+        <label class="f-label">Prénom</label>
+        <div class="field">Léa</div>
+        <label class="f-label">Adresse e-mail</label>
+        <div class="field">lea@exemple.fr</div>
+        <label class="f-label">Mot de passe</label>
+        <div class="field">8 caractères minimum</div>
+        <button class="btn" style="width:100%;margin-top:15px" onclick="flash(this)">Créer mon compte</button>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div class="sub" style="margin-bottom:10px">Envie de voir la plateforme sans créer de compte ?</div>
+      <button class="btn ghost" style="width:100%" onclick="go('scr-home')">Essayer le compte de démonstration</button>
+      <div class="sub" style="margin-top:9px;font-size:10.5px">Données fictives clairement identifiées.</div>
+    </div>
+
+    <div style="text-align:center;padding-top:6px"><button class="linklike" onclick="go('scr-home',navHome)">← Retour à l'aperçu</button></div>
+  </section>
+
   <!-- ============ NAV BASSE ============ -->
   <nav class="bnav">
     <button class="on" onclick="go('scr-home',this)">
@@ -428,6 +572,10 @@
     <button onclick="go('scr-gifts',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>
       Récompenses
+    </button>
+    <button onclick="go('scr-profile',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profil
     </button>
   </nav>
 </div>
@@ -459,6 +607,22 @@
     el.style.borderColor = 'rgba(52,211,153,.5)';
     el.style.animation = 'slidein .5s cubic-bezier(.34,1.4,.64,1)';
   }
+  function pick(btn){
+    btn.parentElement.querySelectorAll('.opt-sel').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  function tab(btn, id){
+    btn.parentElement.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('f-login').style.display = id === 'f-login' ? '' : 'none';
+    document.getElementById('f-register').style.display = id === 'f-register' ? '' : 'none';
+  }
+  function flash(btn){
+    const t = btn.textContent;
+    btn.textContent = 'Enregistré ✓';
+    setTimeout(() => btn.textContent = t, 1200);
+  }
+  const navHome = document.querySelector('.bnav button');
 </script>
 </body>
 </html>

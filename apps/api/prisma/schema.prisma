@@ -1,0 +1,49 @@
+// ASCEND — Schéma Prisma (Phase 2 : comptes, sessions, profil, paramètres)
+// Fournisseur : SQLite en développement local (aucune infrastructure requise).
+// Passage à PostgreSQL en production : remplacer le provider par "postgresql",
+// point DATABASE_URL vers le serveur, puis relancer les migrations.
+// Aucun modèle métier existant ne change.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  isDemo       Boolean      @default(false)
+  settings     UserSettings?
+  sessions     Session[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([email])
+}
+
+model UserSettings {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyXpGoal   Int      @default(50)
+  theme         String   @default("dark")
+  weeklyReminder Boolean @default(false)
+  updatedAt     DateTime @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
