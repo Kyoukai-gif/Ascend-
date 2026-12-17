@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Thèmes (variables RGB pour compatibilité alpha Tailwind) ===== */
+:root {
+  --c-bg: 11 16 32;           /* #0B1020 */
+  --c-bg-secondary: 17 26 46; /* #111A2E */
+  --c-surface: 24 36 59;      /* #18243B */
+  --c-border: 40 52 78;
+  --c-primary: 139 92 246;    /* #8B5CF6 */
+  --c-blue: 59 130 246;       /* #3B82F6 */
+  --c-cyan: 34 211 238;       /* #22D3EE */
+  --c-success: 52 211 153;    /* #34D399 */
+  --c-reward: 245 158 11;     /* #F59E0B */
+  --c-text-primary: 248 250 252; /* #F8FAFC */
+  --c-text-secondary: 148 163 184; /* #94A3B8 */
+  color-scheme: dark;
+}
+
+.light {
+  --c-bg: 248 250 252;
+  --c-bg-secondary: 241 245 249;
+  --c-surface: 255 255 255;
+  --c-border: 226 232 240;
+  --c-text-primary: 15 23 42;
+  --c-text-secondary: 100 116 139;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-bg text-text-primary font-sans;
+  }
+  ::selection {
+    @apply bg-primary/40;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

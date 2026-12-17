@@ -1,0 +1,19 @@
+{
+  "name": "ascend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Plateforme d'apprentissage gamifiée, intelligente et adaptative",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @ascend/web & npm run dev --workspace @ascend/api & wait",
+    "dev:web": "npm run dev --workspace @ascend/web",
+    "dev:api": "npm run dev --workspace @ascend/api",
+    "build": "npm run build --workspace @ascend/api && npm run build --workspace @ascend/web",
+    "typecheck": "npm run typecheck --workspace @ascend/api && npm run typecheck --workspace @ascend/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
