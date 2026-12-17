@@ -8,6 +8,7 @@ import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { profileRouter } from './routes/profile.js';
 import { coursesRouter } from './routes/courses.js';
+import { exercisesRouter } from './routes/exercises.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 function main(): void {
@@ -34,6 +35,7 @@ function main(): void {
   app.use('/api/auth', authRouter(env));
   app.use('/api', profileRouter());
   app.use('/api', coursesRouter());
+  app.use('/api', exercisesRouter());
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Route introuvable' });

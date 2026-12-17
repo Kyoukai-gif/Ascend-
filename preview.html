@@ -646,6 +646,57 @@ droite… »</div>
     <div class="foot">Aperçu — tout reste modifiable avant validation, rien n'est inventé</div>
   </section>
 
+  <!-- ============ EXERCICE ============ -->
+  <section class="screen" id="scr-quiz">
+    <div class="kicker">S'entraîner · Question <span id="qnum">1</span> / 2</div>
+    <h1 class="title" id="qtype">QCM</h1>
+
+    <div class="card">
+      <p class="qtext" id="qtext">Que signifie « fonction affine » ?</p>
+      <div class="row" style="margin-top:9px"><span class="pill mut">Difficulté 2/5</span><span class="pill mut">Fonction affine</span></div>
+    </div>
+
+    <div id="opts">
+      <button class="opt" onclick="answer(this,false)"><span class="key">A</span>Une courbe en forme de parabole</button>
+      <button class="opt" onclick="answer(this,true)"><span class="key">B</span>Une fonction qui s'écrit f(x) = ax + b</button>
+      <button class="opt" onclick="answer(this,false)"><span class="key">C</span>Une fonction qui multiplie par deux</button>
+    </div>
+
+    <div class="explain" id="explain">
+      <b id="verdict">Correct !</b><br>
+      <span id="explaintext">Une fonction affine s'écrit f(x) = ax + b : sa courbe est une droite de pente a et d'ordonnée à l'origine b.</span>
+      <div class="why">⚠️ Confusion fréquente : la parabole correspond à la fonction carré (x²). Cette notion est ajoutée à tes points à retravailler.</div>
+      <button class="btn" style="margin-top:11px;padding:9px 14px;font-size:12px" onclick="nextQ()">Question suivante →</button>
+    </div>
+    <div class="foot">Aperçu — exercices générés depuis TON cours, correction côté serveur</div>
+  </section>
+
+  <!-- ============ EXERCICES (hub) ============ -->
+  <section class="screen" id="scr-exohub">
+    <div class="kicker">Entraînement</div>
+    <h1 class="title">Exercices</h1>
+
+    <div class="kicker" style="margin-bottom:9px">⚠️ À retravailler</div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="pill gold">Fonction affine</span>
+        <span class="sub">Mathématiques · 1. Définition</span>
+      </div>
+      <div class="sub" style="margin-top:8px">Une fonction affine s'écrit f(x) = ax + b. La parabole correspond à la fonction carré (x²).</div>
+      <button class="btn ghost" style="margin-top:10px;padding:8px 13px;font-size:11.5px" onclick="go('scr-quiz')">Refaire les exercices du chapitre</button>
+    </div>
+
+    <div class="kicker" style="margin:14px 0 9px">S'entraîner par chapitre</div>
+    <div class="card row" onclick="go('scr-quiz')" style="cursor:pointer">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+      <div class="grow">
+        <h3 class="ct">Les fonctions affines</h3>
+        <div class="sub">Mathématiques · 2 chapitres · QCM, vrai/faux, texte à trous</div>
+      </div>
+    </div>
+    <div class="foot">Aperçu — les notions manquées reviennent jusqu'à être maîtrisées (Phase 8)</div>
+  </section>
+
   <!-- ============ NAV BASSE ============ -->
   <nav class="bnav">
     <button class="on" onclick="go('scr-home',this)">
@@ -656,7 +707,7 @@ droite… »</div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
       Parcours
     </button>
-    <button onclick="go('scr-quiz',this)">
+    <button onclick="go('scr-exohub',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
       Exercices
     </button>
@@ -682,9 +733,25 @@ droite… »</div>
     const opts = document.querySelectorAll('#opts .opt');
     opts.forEach(o => o.style.pointerEvents = 'none');
     el.classList.add(ok ? 'good' : 'bad');
-    if(!ok){ opts.forEach(o => { if(o.textContent.includes('ligne droite')) o.classList.add('good'); }); }
+    if(!ok){ opts.forEach(o => { if(o.textContent.includes('ax + b')) o.classList.add('good'); }); }
+    document.getElementById('verdict').textContent = ok ? 'Correct !' : 'Pas tout à fait';
+    document.getElementById('explaintext').textContent = ok
+      ? "Une fonction affine s'écrit f(x) = ax + b : sa courbe est une droite de pente a et d'ordonnée à l'origine b."
+      : "La bonne réponse était B. Une fonction affine s'écrit f(x) = ax + b — la parabole correspond à la fonction carré (x²).";
     document.getElementById('explain').classList.add('on');
   }
+  function nextQ(){
+    const opts = document.querySelectorAll('#opts .opt');
+    opts.forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });
+    document.getElementById('explain').classList.remove('on');
+    document.getElementById('qnum').textContent = '2';
+    document.getElementById('qtype').textContent = 'Texte à trous';
+    document.getElementById('qtext').textContent = 'Une ______ est une fonction qui peut se définir par f(x) = ax + b.';
+    document.getElementById('opts').innerHTML =
+      '<button class="opt" onclick="gapAnswer(this,true)"><span class="key">✎</span>fonction affine</button>' +
+      '<button class="opt" onclick="gapAnswer(this,false)"><span class="key">✎</span>fonction carré</button>';
+  }
+  function gapAnswer(el, ok){ answer(el, ok); }
   function nextQ(){
     document.getElementById('explain').classList.remove('on');
     document.querySelectorAll('#opts .opt').forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });

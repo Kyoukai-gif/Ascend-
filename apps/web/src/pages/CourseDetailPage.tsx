@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, CheckCircle2, Circle, ChevronRight, Lightbulb, Loader2, ScrollText } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Circle, ChevronRight, Dumbbell, Lightbulb, Loader2, ScrollText } from 'lucide-react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -102,6 +102,14 @@ export function CourseDetailPage() {
                   <Lightbulb size={12} /> {ch.concepts.length}
                 </span>
               )}
+              <Link
+                to={`/cours/${course.id}/chapitre/${ch.id}/exercices`}
+                onClick={(e) => e.stopPropagation()}
+                className="hidden shrink-0 items-center gap-1.5 rounded-btn border border-border px-2.5 py-1.5 text-xs font-bold text-primary hover:border-primary/50 hover:bg-primary/10 sm:flex"
+                title="S'entraîner sur ce chapitre"
+              >
+                <Dumbbell size={12} /> S'entraîner
+              </Link>
               <ChevronRight size={16} className="shrink-0 text-text-secondary" />
             </Card>
           );

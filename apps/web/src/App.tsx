@@ -10,10 +10,13 @@ import { ModulePage } from './pages/ModulePage';
 import { CoursesPage } from './pages/CoursesPage';
 import { CreateCoursePage } from './pages/CreateCoursePage';
 import { CourseDetailPage, ChapterViewPage } from './pages/CourseDetailPage';
+import { ExercisePlayerPage } from './pages/ExercisePlayerPage';
+import { ExercicesPage } from './pages/ExercicesPage';
+import { ApprendrePage } from './pages/ApprendrePage';
 import { MAIN_NAV, FOOTER_NAV } from './components/layout/navItems';
 
 export default function App() {
-  const moduleRoutes = MAIN_NAV.filter((item) => !['/', '/profil', '/cours'].includes(item.path));
+  const moduleRoutes = MAIN_NAV.filter((item) => !['/', '/profil', '/cours', '/apprendre', '/exercices'].includes(item.path));
   const secondaryRoutes = FOOTER_NAV.filter((item) => item.path !== '/parametres');
 
   return (
@@ -29,6 +32,9 @@ export default function App() {
           <Route path="/cours/nouveau" element={<CreateCoursePage />} />
           <Route path="/cours/:id" element={<CourseDetailPage />} />
           <Route path="/cours/:id/chapitre/:chapterId" element={<ChapterViewPage />} />
+          <Route path="/cours/:id/chapitre/:chapterId/exercices" element={<ExercisePlayerPage />} />
+          <Route path="/apprendre" element={<ApprendrePage />} />
+          <Route path="/exercices" element={<ExercicesPage />} />
           {moduleRoutes.map(({ path, label, phase, icon }) => (
             <Route
               key={path}
