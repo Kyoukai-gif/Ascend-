@@ -1,6 +1,6 @@
 export interface GeneratedExercise {
   order: number;
-  type: 'qcm' | 'vrai_faux' | 'gap';
+  type: 'flashcard' | 'qcm' | 'vrai_faux' | 'gap' | 'short' | 'association' | 'ordre';
   prompt: string;
   options: string[];
   answer: string;
@@ -20,7 +20,7 @@ const GENERIC_DISTRACTORS = [
   'un synonyme approximatif sans valeur précise',
 ];
 
-/** Mélange déterministe (Fisher-Yates avec graine) pour varier les QCM sans API. */
+/** Mélange déterministe (graine) pour varier les énoncés sans API. */
 function shuffle<T>(items: T[], seed: number): T[] {
   const arr = [...items];
   let s = seed;
@@ -33,8 +33,10 @@ function shuffle<T>(items: T[], seed: number): T[] {
 }
 
 /**
- * Génère des exercices à partir des notions et du contenu RÉELS du chapitre.
- * Trois formats : QCM (définitions), vrai/faux (associations), texte à trous.
+ * Construit un PARCOURS D'APPRENTISSAGE complet à partir du contenu réel du
+ * chapitre : flashcards (rappel actif) → QCM → vrai/faux → texte à trous →
+ * réponse courte → association → remise en ordre chronologique.
+ * Tout est extrait du texte de l'utilisateur, rien n'est inventé.
  * L'IA Mistral prendra le relais en Phase 9 derrière la même interface.
  */
 export function generateExercises(chapter: {
@@ -46,8 +48,25 @@ export function generateExercises(chapter: {
   const exercises: GeneratedExercise[] = [];
   const concepts = chapter.concepts.filter((c) => c.term && c.definition);
   let order = 0;
+  const push = (e: Omit<GeneratedExercise, 'order'>) => {
+    exercises.push({ ...e, order: order++ });
+  };
 
-  // QCM : associer chaque notion à sa définition.
+  // ÉTAPE 1 — Flashcards : rappel actif (term → définition).
+  concepts.slice(0, 6).forEach((concept, i) => {
+    push({
+      type: 'flashcard',
+      prompt: concept.term,
+      options: [concept.definition],
+      answer: concept.definition,
+      explanation: concept.definition,
+      difficulty: 1,
+      skill: concept.term,
+    });
+    void i;
+  });
+
+  // ÉTAPE 2 — QCM de compréhension.
   concepts.forEach((concept, i) => {
     const distractors = [
       ...shuffle(
@@ -57,8 +76,7 @@ export function generateExercises(chapter: {
       GENERIC_DISTRACTORS[i % GENERIC_DISTRACTORS.length],
     ];
     const options = shuffle([concept.definition, ...distractors], i + 7);
-    exercises.push({
-      order: order++,
+    push({
       type: 'qcm',
       prompt: `Que signifie « ${concept.term} » ?`,
       options,
@@ -69,18 +87,16 @@ export function generateExercises(chapter: {
     });
   });
 
-  // Vrai/faux : association correcte ou croisée entre notions et définitions.
+  // ÉTAPE 3 — Vrai/faux : associations justes et croisées.
   if (concepts.length >= 2) {
     concepts.slice(0, 4).forEach((concept, i) => {
       const wrong = concepts[(i + 1) % concepts.length];
       const isTrue = i % 2 === 0;
-      const statement = isTrue
-        ? `« ${concept.term} » signifie : ${concept.definition}`
-        : `« ${concept.term} » signifie : ${wrong.definition}`;
-      exercises.push({
-        order: order++,
+      push({
         type: 'vrai_faux',
-        prompt: statement,
+        prompt: isTrue
+          ? `« ${concept.term} » signifie : ${concept.definition}`
+          : `« ${concept.term} » signifie : ${wrong.definition}`,
         options: ['Vrai', 'Faux'],
         answer: isTrue ? 'Vrai' : 'Faux',
         explanation: isTrue
@@ -92,7 +108,7 @@ export function generateExercises(chapter: {
     });
   }
 
-  // Texte à trous : masquer une notion dans une phrase du contenu réel.
+  // ÉTAPE 4 — Texte à trous dans les phrases réelles du cours.
   const sentences = chapter.content.split(/(?<=[.!?])\s+/).filter((s) => s.length > 25);
   concepts.forEach((concept) => {
     const sentence = sentences.find((s) => s.toLowerCase().includes(concept.term.toLowerCase()));
@@ -100,8 +116,7 @@ export function generateExercises(chapter: {
     const regex = new RegExp(concept.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     const gapSentence = sentence.replace(regex, '______');
     if (gapSentence === sentence) return;
-    exercises.push({
-      order: order++,
+    push({
       type: 'gap',
       prompt: gapSentence,
       options: [],
@@ -112,5 +127,54 @@ export function generateExercises(chapter: {
     });
   });
 
-  return exercises.slice(0, 12);
+  // ÉTAPE 5 — Réponse courte : retrouver la notion à partir de sa définition.
+  concepts.slice(0, 4).forEach((concept, i) => {
+    push({
+      type: 'short',
+      prompt: `Quelle notion correspond à : ${concept.definition}`,
+      options: [],
+      answer: concept.term,
+      explanation: `Il s'agissait de « ${concept.term} » : ${concept.definition}`,
+      difficulty: 3,
+      skill: concept.term,
+    });
+    void i;
+  });
+
+  // ÉTAPE 6 — Association : relier chaque notion à sa définition.
+  const pairs = concepts.slice(0, 4);
+  if (pairs.length >= 2) {
+    push({
+      type: 'association',
+      prompt: 'Relie chaque notion à sa définition.',
+      options: [JSON.stringify({
+        terms: pairs.map((p) => p.term),
+        definitions: shuffle(pairs.map((p) => p.definition), 11),
+      })],
+      answer: JSON.stringify(
+        Object.fromEntries(pairs.map((p, idx) => [String(idx), String(p.definition)])),
+      ),
+      explanation: pairs.map((p) => `• ${p.term} → ${p.definition}`).join('  '),
+      difficulty: 4,
+      skill: pairs.map((p) => p.term).join(', '),
+    });
+  }
+
+  // ÉTAPE 7 — Remise en ordre chronologique des dates repérées dans le cours.
+  const dateFacts = chapter.facts.filter((f) => /\d{3,4}/.test(f)).slice(0, 5);
+  if (dateFacts.length >= 3) {
+    const sorted = [...dateFacts].sort((a, b) => (Number(a.match(/\d{3,4}/)) || 0) - (Number(b.match(/\d{3,4}/)) || 0));
+    const shuffled = shuffle(dateFacts, 23);
+    push({
+      type: 'ordre',
+      prompt: 'Remets ces dates dans l\'ordre chronologique (du plus ancien au plus récent).',
+      options: shuffled,
+      answer: JSON.stringify(sorted),
+      explanation: `Ordre chronologique : ${sorted.join(' → ')}`,
+      difficulty: 4,
+      skill: 'Chronologie',
+    });
+  }
+
+  return exercises.slice(0, 24);
 }

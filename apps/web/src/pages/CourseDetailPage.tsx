@@ -105,10 +105,11 @@ export function CourseDetailPage() {
               <Link
                 to={`/cours/${course.id}/chapitre/${ch.id}/exercices`}
                 onClick={(e) => e.stopPropagation()}
-                className="hidden shrink-0 items-center gap-1.5 rounded-btn border border-border px-2.5 py-1.5 text-xs font-bold text-primary hover:border-primary/50 hover:bg-primary/10 sm:flex"
-                title="S'entraîner sur ce chapitre"
+                className="hidden shrink-0 items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-xs font-bold sm:flex"
+                title="Lancer le parcours d'exercices"
+                style={ch.exerciseCount > 0 ? { borderColor: 'rgba(139,92,246,.5)', color: '#c4b5fd' } : { borderColor: 'var(--line)', color: 'var(--mut)' }}
               >
-                <Dumbbell size={12} /> S'entraîner
+                <Dumbbell size={12} /> {ch.exerciseCount > 0 ? `Parcours · ${ch.exerciseCount} activités` : "S'entraîner"}
               </Link>
               <ChevronRight size={16} className="shrink-0 text-text-secondary" />
             </Card>

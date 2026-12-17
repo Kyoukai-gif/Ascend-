@@ -121,13 +121,28 @@ export function coursesRouter(): Router {
     try {
       const course = await prisma.course.findFirst({
         where: { id: req.params.id, userId: req.user!.id },
-        include: { subject: true, chapters: { orderBy: { order: 'asc' } } },
+        include: {
+          subject: true,
+          chapters: {
+            orderBy: { order: 'asc' },
+            include: { _count: { select: { exercises: true } } },
+          },
+        },
       });
       if (!course) {
         res.status(404).json({ error: 'Cours introuvable' });
         return;
       }
-      res.json({ course: { ...course, chapters: course.chapters.map((ch) => ({ ...ch, ...parseChapter(ch) })) } });
+      res.json({
+        course: {
+          ...course,
+          chapters: course.chapters.map((ch) => ({
+            ...ch,
+            exerciseCount: ch._count.exercises,
+            ...parseChapter(ch),
+          })),
+        },
+      });
     } catch (err) {
       next(err);
     }

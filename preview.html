@@ -352,10 +352,52 @@
     <div class="foot">Aperçu — données de démonstration</div>
   </section>
 
+  <!-- ============ FLASHCARDS ============ -->
+  <section class="screen" id="scr-flash">
+    <div class="kicker">Parcours · Étape 1/7 · Rappel actif</div>
+    <h1 class="title">Flashcards</h1>
+
+    <div class="steps" style="display:flex;gap:4px;margin-bottom:14px">
+      <div style="flex:1;height:5px;border-radius:99px;background:var(--grad)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+    </div>
+
+    <div class="card" style="text-align:center;padding:26px 16px">
+      <div class="sub" style="margin-bottom:10px">Rappelle-toi la définition, puis révèle-la.</div>
+      <p style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px">Fonction affine</p>
+      <div id="fc-reveal" style="display:none;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.4);border-radius:12px;padding:13px;font-size:13px;line-height:1.55;text-align:left">
+        Une fonction qui s'écrit f(x) = ax + b, où a est le coefficient directeur et b l'ordonnée à l'origine.
+      </div>
+      <button class="btn ghost block" id="fc-btn" onclick="revealCard()">👁 Voir la définition</button>
+      <div id="fc-grade" style="display:none">
+        <div class="row" style="gap:8px;margin-top:10px">
+          <button class="btn block" style="background:linear-gradient(120deg,#34d399,#10b981)" onclick="go('scr-quiz')">Je savais ✓</button>
+          <button class="btn block" style="background:linear-gradient(120deg,#f59e0b,#d97706)" onclick="go('scr-quiz')">À revoir</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot">Aperçu — l'auto-évaluation est enregistrée dans tes points à retravailler</div>
+  </section>
+
   <!-- ============ EXERCICE ============ -->
   <section class="screen" id="scr-quiz">
-    <div class="kicker">S'entraîner · Question 3 / 8</div>
-    <h1 class="title">QCM</h1>
+    <div class="kicker">Parcours · Étape 2/7 · QCM</div>
+    <h1 class="title">Question</h1>
+
+    <div class="steps" style="display:flex;gap:4px;margin-bottom:14px">
+      <div style="flex:1;height:5px;border-radius:99px;background:#34d399"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:var(--grad)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+      <div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08)"></div>
+    </div>
 
     <div class="card">
       <p class="qtext">Quelle est la représentation graphique d'une fonction affine&nbsp;?</p>
@@ -687,11 +729,11 @@ droite… »</div>
     </div>
 
     <div class="kicker" style="margin:14px 0 9px">S'entraîner par chapitre</div>
-    <div class="card row" onclick="go('scr-quiz')" style="cursor:pointer">
+    <div class="card row" onclick="go('scr-flash')" style="cursor:pointer">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
       <div class="grow">
         <h3 class="ct">Les fonctions affines</h3>
-        <div class="sub">Mathématiques · 2 chapitres · QCM, vrai/faux, texte à trous</div>
+        <div class="sub">Parcours 7 étapes · flashcards, QCM, vrai/faux, trous, réponse courte, association, chronologie</div>
       </div>
     </div>
     <div class="foot">Aperçu — les notions manquées reviennent jusqu'à être maîtrisées (Phase 8)</div>
@@ -752,6 +794,11 @@ droite… »</div>
       '<button class="opt" onclick="gapAnswer(this,false)"><span class="key">✎</span>fonction carré</button>';
   }
   function gapAnswer(el, ok){ answer(el, ok); }
+  function revealCard(){
+    document.getElementById('fc-reveal').style.display = '';
+    document.getElementById('fc-grade').style.display = '';
+    document.getElementById('fc-btn').style.display = 'none';
+  }
   function nextQ(){
     document.getElementById('explain').classList.remove('on');
     document.querySelectorAll('#opts .opt').forEach(o => { o.classList.remove('good','bad'); o.style.pointerEvents = ''; });

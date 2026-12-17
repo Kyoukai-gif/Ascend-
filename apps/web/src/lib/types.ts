@@ -13,6 +13,7 @@ export interface CourseChapter {
   facts: string[];
   objectives: string[];
   completedAt: string | null;
+  exerciseCount: number;
 }
 
 export interface Course {

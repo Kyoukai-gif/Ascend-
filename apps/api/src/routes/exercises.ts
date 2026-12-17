@@ -15,8 +15,52 @@ function normalize(value: string): string {
 }
 
 const attemptSchema = z.object({
-  answer: z.string().trim().min(1, 'Choisis une réponse').max(500),
+  answer: z.string().trim().min(1, 'Choisis une réponse').max(2000),
 });
+
+/** Compare la réponse de l'utilisateur à la réponse attendue, par format. */
+function checkAnswer(type: string, answer: string, expected: string, options: string[]): boolean {
+  switch (type) {
+    case 'flashcard':
+      return answer === 'sais';
+    case 'qcm':
+    case 'vrai_faux':
+      return answer === expected;
+    case 'gap':
+    case 'short': {
+      const normalized = normalize(answer);
+      const expectedNormalized = normalize(expected);
+      return (
+        normalized === expectedNormalized ||
+        (expectedNormalized.length > 5 && normalized.includes(expectedNormalized))
+      );
+    }
+    case 'association': {
+      try {
+        const submitted = JSON.parse(answer) as Record<string, string>;
+        const expectedMap = JSON.parse(expected) as Record<string, string>;
+        return Object.keys(expectedMap).every((k) => submitted[k] === expectedMap[k]);
+      } catch {
+        return false;
+      }
+    }
+    case 'ordre': {
+      try {
+        const submitted = JSON.parse(answer) as string[];
+        const expectedOrder = JSON.parse(expected) as string[];
+        return (
+          Array.isArray(submitted) &&
+          submitted.length === expectedOrder.length &&
+          submitted.every((item, i) => normalize(item) === normalize(expectedOrder[i]))
+        );
+      } catch {
+        return false;
+      }
+    }
+    default:
+      return answer === expected;
+  }
+}
 
 export function exercisesRouter(): Router {
   const router = Router();
@@ -110,16 +154,8 @@ export function exercisesRouter(): Router {
       }
 
       const expected = exercise.answer;
-      let correct: boolean;
-      if (exercise.type === 'qcm' || exercise.type === 'vrai_faux') {
-        correct = answer === expected;
-      } else {
-        const normalized = normalize(answer);
-        const expectedNormalized = normalize(expected);
-        correct =
-          normalized === expectedNormalized ||
-          (expectedNormalized.length > 5 && normalized.includes(expectedNormalized));
-      }
+      const options = JSON.parse(exercise.options) as string[];
+      const correct = checkAnswer(exercise.type, answer, expected, options);
 
       await prisma.exerciseAttempt.create({
         data: { exerciseId: exercise.id, userId: req.user!.id, correct, answer },
@@ -130,9 +166,9 @@ export function exercisesRouter(): Router {
         explanation: exercise.explanation,
         skill: exercise.skill,
         expected:
-          correct || exercise.type === 'gap'
+          correct || ['association', 'ordre'].includes(exercise.type)
             ? undefined
-            : exercise.type === 'qcm'
+            : exercise.type === 'qcm' || exercise.type === 'vrai_faux'
               ? (JSON.parse(exercise.options) as string[])[Number(expected)] ?? undefined
               : expected,
       });
